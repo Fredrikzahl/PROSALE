@@ -179,7 +179,7 @@ tynn, skarp linje.
 
 - **Knapp, primær:** gull på blekk eller papir, pilleform.
 - **Knapp, sekundær:** blekk med lys tekst, eller omriss på mørk flate.
-- **Logo i hero:** stort ordmerke med fjellrekke under. Høyeste topp står under Λ, med snø på toppen. Slagordet står én gang, under fjellene.
+- **Logo i hero:** stort ordmerke med et symmetrisk fjellmerke midt under: ett fjell med to lavere skuldre, snø på toppen, en indre Λ og en horisontlinje som tones ut mot sidene. Slagordet står én gang, under fjellet.
 - **Knapper:** minst 48px høye (44px i header og faner), hover bare på enheter med mus.
 - **Maskinkort:** modellnavn, tagger og en dataplate i mono. Pris vises som «Pris på forespørsel».
 - **Partnerkort:** for bank og forsikring, med plassholder for partnernavn.

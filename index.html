@@ -96,7 +96,7 @@ button { font: inherit; color: inherit; }
 .site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: color-mix(in srgb, var(--ink) 94%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--on-ink); border-bottom: 1px solid var(--ink-line); }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: var(--head-h); }
 .brand { display: inline-grid; justify-items: stretch; gap: 5px; text-decoration: none; padding-block: 6px; min-height: 44px; align-content: center; }
-.brand-ridge { width: calc(100% - 0.36em); height: 12px; color: var(--gold); overflow: visible; font-size: 1.1875rem; }
+.brand-ridge { width: calc(100% - 0.36em); height: auto; max-height: 20px; overflow: visible; font-size: 1.1875rem; }
 .nav-links { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
 .nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; text-decoration: none; font-size: 0.875rem; font-weight: 500; color: var(--on-ink-muted); border-radius: 8px; transition: color .2s; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 @media (hover: hover) { .nav-links a:hover { color: var(--on-ink); } }
@@ -126,7 +126,7 @@ button { font: inherit; color: inherit; }
 .hero-inner { display: grid; gap: clamp(48px, 7vw, 88px); padding-block: clamp(64px, 9vw, 128px) clamp(56px, 7vw, 96px); }
 .lockup { display: inline-grid; justify-items: center; width: fit-content; max-width: 100%; }
 .wordmark--xl { font-size: clamp(2.6rem, 11.2vw, 7.5rem); letter-spacing: 0.3em; margin-right: -0.3em; font-weight: 500; }
-.lockup-range { display: block; width: 100%; height: auto; margin-top: clamp(-6px, -0.4vw, -2px); overflow: visible; }
+.lockup-range { display: block; width: calc(100% - 0.3em); height: auto; margin-top: clamp(-20px, -1.4vw, -6px); overflow: visible; font-size: clamp(2.6rem, 11.2vw, 7.5rem); }
 .lockup-tag { margin-top: clamp(14px, 2vw, 24px); font: 500 clamp(0.75rem, 1.4vw, 1rem)/1 var(--f-body); letter-spacing: 0.32em; margin-right: -0.32em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
 .hero-copy { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(28px, 5vw, 72px); align-items: end; border-top: 1px solid var(--ink-line); padding-top: clamp(32px, 4vw, 48px); }
 .hero h1 { font-size: clamp(2.1rem, 4.8vw, 4rem); font-weight: 800; line-height: 0.96; letter-spacing: -0.03em; }
@@ -250,19 +250,15 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="range-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4766" stop-opacity=".95"/><stop offset=".75" stop-color="#0f304a" stop-opacity=".35"/><stop offset="1" stop-color="#04091a" stop-opacity="0"/></linearGradient>
-    <linearGradient id="range-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1428" stop-opacity=".95"/><stop offset="1" stop-color="#04091a" stop-opacity="0"/></linearGradient>
-    <!-- Fjellrekka under ordmerket. Høyeste topp står under Λ (66 % av bredden). -->
-    <symbol id="range" viewBox="0 0 1000 170">
-      <path d="M0 120 L60 110 L110 116 L175 92 L220 100 L285 74 L330 86 L390 62 L440 74 L500 48 L545 60 L600 34 L630 42 L660 8 L700 48 L740 38 L790 66 L850 56 L910 84 L960 78 L1000 92 L1000 170 L0 170Z" fill="url(#range-back)"/>
-      <path d="M0 120 L60 110 L110 116 L175 92 L220 100 L285 74 L330 86 L390 62 L440 74 L500 48 L545 60 L600 34 L630 42 L660 8 L700 48 L740 38 L790 66 L850 56 L910 84 L960 78 L1000 92" fill="none" stroke="#d9b77a" stroke-width="2.2" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/>
-      <path d="M660 8 L642 27 L651 24 L658 31 L667 23 L679 27Z" fill="#f8f6fe" opacity=".92"/>
-      <path d="M0 146 L80 138 L150 144 L230 128 L300 138 L380 118 L450 130 L520 112 L580 122 L650 106 L720 118 L800 108 L880 122 L950 116 L1000 124 L1000 170 L0 170Z" fill="url(#range-front)"/>
-      <path d="M0 146 L80 138 L150 144 L230 128 L300 138 L380 118 L450 130 L520 112 L580 122 L650 106 L720 118 L800 108 L880 122 L950 116 L1000 124" fill="none" stroke="#d9b77a" stroke-opacity=".35" stroke-width="1" vector-effect="non-scaling-stroke"/>
-    </symbol>
-    <!-- Liten fjellrygg til header og footer -->
-    <symbol id="ridge" viewBox="0 0 1000 120">
-      <path d="M0 120 L60 110 L110 116 L175 92 L220 100 L285 74 L330 86 L390 62 L440 74 L500 48 L545 60 L600 34 L630 42 L660 8 L700 48 L740 38 L790 66 L850 56 L910 84 L960 78 L1000 92" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/>
+    <linearGradient id="peak-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4766" stop-opacity=".9"/><stop offset="1" stop-color="#04091a" stop-opacity="0"/></linearGradient>
+    <linearGradient id="peak-horizon" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-color="#d9b77a" stop-opacity="0"/><stop offset=".3" stop-color="#d9b77a"/><stop offset=".7" stop-color="#d9b77a"/><stop offset="1" stop-color="#d9b77a" stop-opacity="0"/></linearGradient>
+    <!-- Fjellmerket under ordmerket: ett symmetrisk fjell i midten, med en indre Λ som speiler bokstaven i navnet -->
+    <symbol id="peak" viewBox="0 0 1000 150">
+      <path d="M300 140 L410 70 L440 92 L500 14 L560 92 L590 70 L700 140Z" fill="url(#peak-fill)"/>
+      <path d="M500 14 L474 48 L488 42 L500 54 L512 42 L526 48Z" fill="#f8f6fe"/>
+      <path d="M0 140 H1000" stroke="url(#peak-horizon)" stroke-width="1.6" fill="none" vector-effect="non-scaling-stroke"/>
+      <path d="M300 140 L410 70 L440 92 L500 14 L560 92 L590 70 L700 140" fill="none" stroke="#d9b77a" stroke-width="2.4" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/>
+      <path d="M452 140 L500 80 L548 140" fill="none" stroke="#d9b77a" stroke-opacity=".7" stroke-width="1.6" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/>
     </symbol>
   </defs>
 </svg>
@@ -271,7 +267,7 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
   <nav class="wrap nav" aria-label="Hovedmeny">
     <a class="brand" href="#top" aria-label="PROSALE, til toppen">
       <span class="wordmark" aria-hidden="true">PROS<span class="lam">V</span>LE</span>
-      <svg class="brand-ridge" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#ridge"/></svg>
+      <svg class="brand-ridge" viewBox="0 0 1000 150" aria-hidden="true" focusable="false"><use href="#peak"/></svg>
     </a>
     <ul class="nav-links" id="nav-links">
       <li><a href="#maskiner">Maskiner</a></li>
@@ -293,7 +289,7 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
     <div class="wrap hero-inner">
       <div class="lockup">
         <p class="wordmark wordmark--xl"><span aria-hidden="true">PROS<span class="lam">V</span>LE</span><span class="sr-only">PROSALE</span></p>
-        <svg class="lockup-range" viewBox="0 0 1000 170" aria-hidden="true" focusable="false"><use href="#range"/></svg>
+        <svg class="lockup-range" viewBox="0 0 1000 150" aria-hidden="true" focusable="false"><use href="#peak"/></svg>
         <p class="lockup-tag">A higher standard</p>
       </div>
       <div class="hero-copy">
@@ -496,7 +492,7 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
       <div>
         <a class="brand" href="#top" aria-label="PROSALE, til toppen">
           <span class="wordmark" aria-hidden="true">PROS<span class="lam">V</span>LE</span>
-          <svg class="brand-ridge" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#ridge"/></svg>
+          <svg class="brand-ridge" viewBox="0 0 1000 150" aria-hidden="true" focusable="false"><use href="#peak"/></svg>
         </a>
         <p style="margin-top:16px;max-width:36ch">Kvalitetssalg av anleggsutstyr, maskinutleie og rådgivning, med oppfølging etter kjøpet.</p>
       </div>
