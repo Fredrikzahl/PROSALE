@@ -179,7 +179,7 @@ tynn, skarp linje.
 
 - **Knapp, primær:** gull på blekk eller papir, pilleform.
 - **Knapp, sekundær:** blekk med lys tekst, eller omriss på mørk flate.
-- **Logo:** et skarpt, enkelt fjellmerke med snølinje står over ordmerket, og slagordet står under. Merke, navn og slagord har samme farge som teksten. Samme oppsett brukes i menyen, i hero og nederst på siden.
+- **Logo:** en skarp, symmetrisk fjellsilhuett i Lofotveggen-stil, like bred som navnet og høyest i midten, står over ordmerket, og slagordet står under. Merke, navn og slagord har samme farge som teksten. Samme oppsett brukes i menyen, i hero og nederst på siden.
 - **Knapper:** minst 48px høye (44px i header og faner), hover bare på enheter med mus.
 - **Maskinkort:** modellnavn, tagger og en dataplate i mono. Pris vises som «Pris på forespørsel».
 - **Partnerkort:** for bank og forsikring, med plassholder for partnernavn.
