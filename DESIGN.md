@@ -4,8 +4,8 @@ name: PROSALE
 description: >
   Bolt-inspirert designsystem for PROSALE (anleggsutstyr, maskinsalg, utleie,
   rådgivning, kjemi). Nesten svart blekk, lys fiolett-hvit flate og champagnegull
-  som aksent. Polare navy- og isblå toner og vid sperring i etiketter er hentet som
-  inspirasjon fra Zahlove-profilen.
+  som aksent. Tunge grotesk-overskrifter i Archivo. Ordmerket i Cinzel med
+  fjellrekke er hentet som inspirasjon fra Zahlove-profilen.
 colors:
   primary: "#04091A"
   ink: "#04091A"
@@ -15,7 +15,6 @@ colors:
   gold: "#D9B77A"
   gold-deep: "#8A6A2C"
   deep-sea: "#0F304A"
-  ice: "#73AECC"
   steel: "#5A6278"
   line: "#E3E0EE"
   on-ink: "#F8F6FE"
@@ -23,23 +22,23 @@ colors:
   on-gold: "#04091A"
 typography:
   display:
-    fontFamily: Cinzel
-    fontSize: 4.25rem
-    fontWeight: 600
-    lineHeight: 1.02
-    letterSpacing: 0.01em
+    fontFamily: Archivo
+    fontSize: 4rem
+    fontWeight: 800
+    lineHeight: 0.96
+    letterSpacing: -0.03em
   h2:
-    fontFamily: Cinzel
-    fontSize: 2.75rem
-    fontWeight: 600
-    lineHeight: 1.08
-    letterSpacing: 0.01em
+    fontFamily: Archivo
+    fontSize: 3.5rem
+    fontWeight: 800
+    lineHeight: 0.98
+    letterSpacing: -0.025em
   h3:
-    fontFamily: Cinzel
-    fontSize: 1.25rem
-    fontWeight: 600
-    lineHeight: 1.15
-    letterSpacing: 0.01em
+    fontFamily: Archivo
+    fontSize: 1.1875rem
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: -0.01em
   wordmark:
     fontFamily: Cinzel
     fontSize: 1.1875rem
@@ -118,7 +117,7 @@ components:
     textColor: "{colors.on-ink-muted}"
   contour-line:
     backgroundColor: "{colors.deep-sea}"
-    textColor: "{colors.ice}"
+    textColor: "{colors.gold}"
   tag:
     backgroundColor: "{colors.deep-sea}"
     textColor: "{colors.on-ink}"
@@ -140,8 +139,8 @@ Zahlove-profilen, men er ikke en kopi.
 
 Oppsettet bygger fortsatt på trekkene fra «Bolt»-designet: nesten svart blekk
 (#04091A) mot en lys, kjølig flate (#F8F6FE), Geist som brødtekst og én aksent
-som bærer interaksjonen. Aksenten er nå champagnegull fra forslag 39, og
-isblått fra forslag 33 brukes som merkebånd.
+som bærer interaksjonen. Aksenten er champagnegull fra forslag 39.
+Det isblå merkebåndet er tatt bort.
 
 ## Colors
 
@@ -149,20 +148,20 @@ isblått fra forslag 33 brukes som merkebånd.
 - **Paper (#F8F6FE):** Lys grunnflate.
 - **Gold (#D9B77A):** Eneste aksent. Primærknapper, aktive tilstander, fjellryggen og slagordet på mørk flate.
 - **Gold deep (#8A6A2C):** Gull som tekst på lys flate.
-- **Ice (#73AECC):** Merkebåndet med hvitt ordmerke, som i forslag 33.
 - **Deep sea (#0F304A):** Illustrasjoner og tagger.
 - **Steel (#5A6278):** Dempet tekst og metadata.
 
 ## Typography
 
-- **Cinzel** for ordmerket og overskrifter, med Optima, Candara eller Palatino som reserveskrift. Ordmerket settes i 500 med 0.36em sperring og Λ i stedet for A.
+- **Archivo** 800, bredde 112 %, tett sperring, for alle overskrifter. Dette er Bolt-uttrykket.
+- **Cinzel** bare i ordmerket, med Optima, Candara eller Palatino som reserveskrift. Ordmerket settes i 500 med 0.36em sperring og Λ i stedet for A.
 - **Geist** for brødtekst og etiketter. Slagordet settes i Geist 500, versaler, 0.32em sperring.
 - **JetBrains Mono** med tabulære tall for maskindata.
 
 ## Layout
 
 Innhold maks 1200px bredt med minst 16px sidemarg. Seksjoner veksler mellom
-mørke, lyse og ett isblått merkebånd. Rutenett med `gap`. Aldri tre like kort på
+mørke og lyse bånd. Rutenett med `gap`. Aldri tre like kort på
 rad: bruk to kolonner i sikksakk eller et skjevt rutenett der ett kort er større.
 Alt stables til én kolonne på mobil.
 
@@ -180,7 +179,8 @@ tynn, skarp linje.
 
 - **Knapp, primær:** gull på blekk eller papir, pilleform.
 - **Knapp, sekundær:** blekk med lys tekst, eller omriss på mørk flate.
-- **Merkebånd:** isblå flate med hvitt ordmerke, fjellrygg og slagord.
+- **Logo i hero:** stort ordmerke med fjellrekke under. Høyeste topp står under Λ, med snø på toppen. Slagordet står én gang, under fjellene.
+- **Knapper:** minst 48px høye (44px i header og faner), hover bare på enheter med mus.
 - **Maskinkort:** modellnavn, tagger og en dataplate i mono. Pris vises som «Pris på forespørsel».
 - **Partnerkort:** for bank og forsikring, med plassholder for partnernavn.
 
