@@ -46,17 +46,17 @@ typography:
     fontWeight: 500
     letterSpacing: 0.36em
   body-md:
-    fontFamily: Inter
+    fontFamily: Geist
     fontSize: 1rem
     fontWeight: 400
     lineHeight: 1.6
   body-lg:
-    fontFamily: Inter
+    fontFamily: Geist
     fontSize: 1.1875rem
     fontWeight: 400
     lineHeight: 1.55
   label-caps:
-    fontFamily: Inter
+    fontFamily: Geist
     fontSize: 0.75rem
     fontWeight: 600
     letterSpacing: 0.22em
@@ -139,7 +139,7 @@ fjellrygg, og under den slagordet «A HIGHER STANDARD». Logoen er inspirert av
 Zahlove-profilen, men er ikke en kopi.
 
 Oppsettet bygger fortsatt på trekkene fra «Bolt»-designet: nesten svart blekk
-(#04091A) mot en lys, kjølig flate (#F8F6FE), Inter som brødtekst og én aksent
+(#04091A) mot en lys, kjølig flate (#F8F6FE), Geist som brødtekst og én aksent
 som bærer interaksjonen. Aksenten er nå champagnegull fra forslag 39, og
 isblått fra forslag 33 brukes som merkebånd.
 
@@ -155,15 +155,16 @@ isblått fra forslag 33 brukes som merkebånd.
 
 ## Typography
 
-- **Cinzel** for ordmerket og overskrifter. Ordmerket settes i 500 med 0.36em sperring og Λ i stedet for A.
-- **Inter** for brødtekst og etiketter. Slagordet settes i Inter 500, versaler, 0.32em sperring.
+- **Cinzel** for ordmerket og overskrifter, med Optima, Candara eller Palatino som reserveskrift. Ordmerket settes i 500 med 0.36em sperring og Λ i stedet for A.
+- **Geist** for brødtekst og etiketter. Slagordet settes i Geist 500, versaler, 0.32em sperring.
 - **JetBrains Mono** med tabulære tall for maskindata.
 
 ## Layout
 
 Innhold maks 1200px bredt med minst 16px sidemarg. Seksjoner veksler mellom
-mørke, lyse og ett isblått merkebånd. Rutenett med `gap`. Kort stables til én
-kolonne under 720px.
+mørke, lyse og ett isblått merkebånd. Rutenett med `gap`. Aldri tre like kort på
+rad: bruk to kolonner i sikksakk eller et skjevt rutenett der ett kort er større.
+Alt stables til én kolonne på mobil.
 
 ## Elevation & Depth
 
@@ -188,5 +189,6 @@ tynn, skarp linje.
 - Gjør: bruk gull sparsomt, én tydelig handling per flate.
 - Gjør: skriv på norsk bokmål. Slagordet «A HIGHER STANDARD» står på engelsk.
 - Ikke: sett en A med tverrstrek i ordmerket.
+- Ikke: bruk Inter, Georgia eller Times New Roman.
 - Ikke: kopier Bolts eller Zahloves logoer, navn eller bilder.
 - Ikke: finn på priser, telefonnumre eller adresser.

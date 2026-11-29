@@ -9,7 +9,7 @@
 <meta name="description" content="PROSALE: salg av anleggsutstyr, nye og brukte maskiner, utleie via Workinn Rental, rådgivning, rengjøringskjemi, finansiering og forsikring.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 /* Layout: vekslende mørke og lyse bånd, maks 1200px innhold, Bolt-trekk + polar navy fra Zahlove */
 :root {
@@ -31,8 +31,8 @@
   --accent-text: #8a6a2c;
   --tag-bg: #f5eddd;
 
-  --f-display: "Cinzel", "Trajan Pro", Georgia, "Times New Roman", serif;
-  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-display: "Cinzel", "Trajan Pro", "Optima", "Candara", "Palatino Linotype", serif;
+  --f-body: "Geist", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --r-md: 12px; --r-lg: 20px;
   --gutter-l: max(16px, env(safe-area-inset-left, 0px));
@@ -133,18 +133,23 @@ p { margin: 0; }
 .lockup-text { margin: 10px 0 0; max-width: 46ch; color: var(--ink); font-size: 1.0625rem; }
 
 /* Slik jobber vi */
-.approach { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; counter-reset: ap; }
-@media (max-width: 900px) { .approach { grid-template-columns: minmax(0, 1fr); } }
-.approach li { counter-increment: ap; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.approach { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; list-style: none; margin: 0; padding: 0; counter-reset: ap; }
+.approach li:nth-child(odd) { grid-column: 1; }
+.approach li:nth-child(even) { grid-column: 2; }
+.approach li:nth-child(2) { grid-row: 2; }
+.approach li:nth-child(3) { grid-row: 3; }
+@media (max-width: 900px) { .approach { grid-template-columns: minmax(0, 1fr); } .approach li:nth-child(n) { grid-column: 1; grid-row: auto; } }
+.approach li { counter-increment: ap; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; row-gap: 6px; align-content: start; min-width: 0; }
+.approach li::before { grid-row: span 2; }
 .approach li::before { content: counter(ap, decimal-leading-zero); font: 600 1.5rem/1 var(--f-display);  color: var(--accent-text); }
 .approach p { color: var(--muted); font-size: 0.9375rem; }
 
 /* Tjenester */
-.services { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
-.svc { grid-column: span 2; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; display: grid; gap: 14px; align-content: start; text-decoration: none; transition: border-color .2s, transform .2s; min-width: 0; }
+.services { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; grid-template-areas: "feat feat feat nye nye nye" "feat feat feat leie leie leie" "rad rad rad rad kjemi kjemi"; }
+.services > :nth-child(1) { grid-area: feat; } .services > :nth-child(2) { grid-area: nye; } .services > :nth-child(3) { grid-area: leie; } .services > :nth-child(4) { grid-area: rad; } .services > :nth-child(5) { grid-area: kjemi; }
+.svc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; display: grid; gap: 14px; align-content: start; text-decoration: none; transition: border-color .2s, transform .2s; min-width: 0; }
 .svc:hover { border-color: var(--text); transform: translateY(-2px); }
-.svc--wide { grid-column: span 3; }
-.svc--feature { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.svc--feature { background: var(--ink); color: var(--on-ink); border-color: var(--ink); align-content: end; background-image: radial-gradient(120% 80% at 100% 0%, rgba(115,174,204,.22), transparent 60%); }
 .svc--feature:hover { border-color: var(--gold); }
 .svc--feature p { color: var(--on-ink-muted); }
 .svc p { color: var(--muted); font-size: 0.9375rem; }
@@ -153,16 +158,20 @@ p { margin: 0; }
 .svc-icon svg { width: 22px; height: 22px; }
 .svc-more { font-size: 0.875rem; font-weight: 600; margin-top: 6px; color: var(--accent-text); }
 .svc--feature .svc-more { color: var(--gold); }
-@media (max-width: 980px) { .services { grid-template-columns: repeat(2, minmax(0, 1fr)); } .svc, .svc--wide { grid-column: span 1; } .svc--feature { grid-column: span 2; } }
-@media (max-width: 620px) { .services { grid-template-columns: minmax(0,1fr); } .svc--feature { grid-column: span 1; } }
+@media (max-width: 980px) { .services { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "feat feat" "nye leie" "rad kjemi"; } }
+@media (max-width: 620px) { .services { grid-template-columns: minmax(0,1fr); grid-template-areas: "feat" "nye" "leie" "rad" "kjemi"; } }
 
 /* Maskiner */
 .machines-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; }
 .tabs { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
 .tab { border: 0; background: none; color: var(--muted); font: 600 0.875rem var(--f-body); padding: 10px 20px; border-radius: 999px; cursor: pointer; }
 .tab[aria-selected="true"] { background: var(--text); color: var(--bg); }
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 900px) { .grid-3 { grid-template-columns: minmax(0, 1fr); } }
+.grid-3 { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; }
+.grid-3 > :first-child { grid-row: span 2; }
+.grid-3 > :first-child .machine-art { aspect-ratio: auto; min-height: 260px; height: 100%; }
+.grid-3 > :first-child { grid-template-rows: 1fr auto; }
+.grid-3 > :not(:first-child) .machine-art { aspect-ratio: 21 / 9; }
+@media (max-width: 900px) { .grid-3 { grid-template-columns: minmax(0, 1fr); } .grid-3 > :first-child { grid-row: auto; } .grid-3 > :first-child .machine-art { aspect-ratio: 16 / 9; height: auto; min-height: 0; } }
 .machine { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
 .machine-art { aspect-ratio: 16 / 9; max-width: 100%; background: linear-gradient(160deg, var(--deep-sea), var(--ink)); display: grid; place-items: center; position: relative; color: var(--ice); }
 .machine-art svg { width: 62%; height: auto; }
@@ -365,13 +374,13 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
         <p class="lede">Enten du skal kjøpe din første gravemaskin, fornye flåten eller trenger en ekstra maskin i tre uker, finner du det her.</p>
       </div>
       <div class="services">
-        <a class="svc svc--wide svc--feature" href="#maskiner">
+        <a class="svc svc--feature" href="#maskiner">
           <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h12M5 18v-4h7l2 4M8 14V9h4l2 5M14 12l5-6 3 3"/></svg></span>
           <h3>Salg av anleggsutstyr</h3>
           <p>Gravemaskiner, hjullastere, dumpere, redskap og slitedeler. Vi hjelper deg å velge riktig maskin for jobben og leverer den klar til bruk.</p>
           <span class="svc-more">Se utvalget →</span>
         </a>
-        <a class="svc svc--wide" href="#maskiner">
+        <a class="svc" href="#maskiner">
           <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg></span>
           <h3>Nye og brukte maskiner</h3>
           <p>Nye maskiner med full fabrikkgaranti, og kontrollerte brukte maskiner med dokumentert historikk og driftstimer.</p>
