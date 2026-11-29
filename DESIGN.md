@@ -4,8 +4,8 @@ name: PROSALE
 description: >
   Bolt-inspirert designsystem for PROSALE (anleggsutstyr, maskinsalg, utleie,
   rådgivning, kjemi). Nesten svart blekk, lys fiolett-hvit flate og champagnegull
-  som aksent. Tunge grotesk-overskrifter i Archivo. Ordmerket i Cinzel med
-  fjellrekke er hentet som inspirasjon fra Zahlove-profilen.
+  som aksent, i et Apple-inspirert oppsett med store sentrerte overskrifter og
+  myke fliser. Ordmerket i Cinzel er inspirert av Zahlove-profilen.
 colors:
   primary: "#04091A"
   ink: "#04091A"
@@ -22,23 +22,23 @@ colors:
   on-gold: "#04091A"
 typography:
   display:
-    fontFamily: Archivo
+    fontFamily: Geist
     fontSize: 4rem
-    fontWeight: 800
-    lineHeight: 0.96
+    fontWeight: 600
+    lineHeight: 1.06
     letterSpacing: -0.03em
   h2:
-    fontFamily: Archivo
+    fontFamily: Geist
     fontSize: 3.5rem
-    fontWeight: 800
-    lineHeight: 0.98
-    letterSpacing: -0.025em
+    fontWeight: 600
+    lineHeight: 1.07
+    letterSpacing: -0.028em
   h3:
-    fontFamily: Archivo
-    fontSize: 1.1875rem
-    fontWeight: 700
+    fontFamily: Geist
+    fontSize: 1.3125rem
+    fontWeight: 600
     lineHeight: 1.2
-    letterSpacing: -0.01em
+    letterSpacing: -0.02em
   wordmark:
     fontFamily: Cinzel
     fontSize: 1.1875rem
@@ -67,7 +67,7 @@ typography:
 rounded:
   sm: 6px
   md: 12px
-  lg: 20px
+  lg: 28px
   pill: 999px
 spacing:
   xs: 4px
@@ -153,7 +153,7 @@ Det isblå merkebåndet er tatt bort.
 
 ## Typography
 
-- **Archivo** 800, bredde 112 %, tett sperring, for alle overskrifter. Dette er Bolt-uttrykket.
+- **Systemskrift (SF Pro på Apple-enheter, ellers Geist)** for overskrifter og brødtekst. Overskrifter i 600 med tett sperring, sentrert. Dette er Apple-uttrykket.
 - **Cinzel** bare i ordmerket, med Optima, Candara eller Palatino som reserveskrift. Ordmerket settes i 500 med 0.36em sperring og Λ i stedet for A.
 - **Geist** for brødtekst og etiketter. Slagordet settes i Geist 500, versaler, 0.32em sperring.
 - **JetBrains Mono** med tabulære tall for maskindata.
@@ -172,14 +172,14 @@ gylden glød.
 
 ## Shapes
 
-Store radier (20px) på kort, pilleform på knapper og tagger. Fjellryggen er en
+Store radier (28px) på fliser, pilleform på knapper og tagger. Fjellryggen er en
 tynn, skarp linje.
 
 ## Components
 
 - **Knapp, primær:** gull på blekk eller papir, pilleform.
 - **Knapp, sekundær:** blekk med lys tekst, eller omriss på mørk flate.
-- **Logo:** en skarp, symmetrisk fjellsilhuett i Lofotveggen-stil, like bred som navnet og høyest i midten, står over ordmerket, og slagordet står under. Merke, navn og slagord har samme farge som teksten. Samme oppsett brukes i menyen, i hero og nederst på siden.
+- **Logo:** en tynn, symmetrisk topplinje av en tagget fjellvegg i Lofotveggen-stil står over ordmerket. Linjen er flat ut mot sidene, og tindene er samlet i midten. Slagordet står under. Alt har samme farge som teksten.
 - **Knapper:** minst 48px høye (44px i header og faner), hover bare på enheter med mus.
 - **Maskinkort:** modellnavn, tagger og en dataplate i mono. Pris vises som «Pris på forespørsel».
 - **Partnerkort:** for bank og forsikring, med plassholder for partnernavn.
