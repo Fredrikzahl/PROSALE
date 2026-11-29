@@ -122,6 +122,13 @@ p { margin: 0; }
 .plate-list .n { font: 500 0.75rem var(--f-mono); color: var(--on-ink-muted); }
 .plate-list .arrow { color: var(--lime); }
 
+/* Slik jobber vi */
+.approach { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; counter-reset: ap; }
+@media (max-width: 900px) { .approach { grid-template-columns: minmax(0, 1fr); } }
+.approach li { counter-increment: ap; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.approach li::before { content: counter(ap, decimal-leading-zero); font: 800 1.5rem/1 var(--f-display); font-variation-settings: "wdth" 112; color: var(--accent-text); }
+.approach p { color: var(--muted); font-size: 0.9375rem; }
+
 /* Tjenester */
 .services { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
 .svc { grid-column: span 2; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; display: grid; gap: 14px; align-content: start; text-decoration: none; transition: border-color .2s, transform .2s; min-width: 0; }
@@ -297,8 +304,8 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
     <div class="wrap hero-inner">
       <div>
         <p class="label tagline">Et høyere løft</p>
-        <h1>Anleggsutstyr som tar prosjektet <em>videre.</em></h1>
-        <p class="lede">PROSALE selger nye og brukte anleggsmaskiner, leier ut maskiner for Workinn Rental og gir råd fra planlegging til drift. Med finansiering og forsikring på plass gjennom faste samarbeidspartnere.</p>
+        <h1>Salg av anleggsutstyr i en <em>klasse for seg selv.</em></h1>
+        <p class="lede">PROSALE gir deg en gjennomtenkt løsning, ikke bare en maskin. Vi selger nye og brukte anleggsmaskiner, leier ut for Workinn Rental og gir råd fra planlegging til drift. Vi følger deg opp lenge etter at maskinen er levert.</p>
         <div class="hero-actions">
           <a class="btn btn--lime" href="#maskiner">Se maskiner <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <a class="btn btn--ghost" href="#utleie">Lei via Workinn Rental</a>
@@ -320,7 +327,22 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
     </div>
   </section>
 
-  <section class="band" id="tjenester" aria-labelledby="tjenester-h">
+  <section class="band" id="slik-jobber-vi" aria-labelledby="slik-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label label--muted">Slik jobber vi</p>
+        <h2 id="slik-h">Kvalitet i hele salget, også etterpå.</h2>
+        <p class="lede">Målet vårt er at du skal være fornøyd med valget lenge etter kjøpet. Derfor bruker vi tid før salget og følger opp etter.</p>
+      </div>
+      <ol class="approach">
+        <li><h3>Vi kartlegger behovet</h3><p>Vi ser på jobbene, terrenget og maskinparken din før vi foreslår noe.</p></li>
+        <li><h3>Du får en gjennomtenkt løsning</h3><p>Maskin, redskap, finansiering og forsikring satt sammen til én løsning som passer driften.</p></li>
+        <li><h3>Vi følger opp</h3><p>Vi tar kontakt etter levering og holder kontakten gjennom hele maskinens levetid.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band--surface" id="tjenester" aria-labelledby="tjenester-h">
     <div class="wrap">
       <div class="section-head">
         <p class="label label--muted">Tjenester</p>
@@ -362,7 +384,7 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
     </div>
   </section>
 
-  <section class="band band--surface" id="maskiner" aria-labelledby="maskiner-h">
+  <section class="band" id="maskiner" aria-labelledby="maskiner-h">
     <div class="wrap">
       <div class="machines-top">
         <div class="section-head" style="margin-bottom:0">
@@ -559,7 +581,7 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
     <div class="foot">
       <div>
         <a class="brand" href="#top"><svg aria-hidden="true" style="width:30px;height:30px"><use href="#mark"/></svg><span class="wordmark">PROSALE</span></a>
-        <p style="margin-top:16px;max-width:36ch">Anleggsutstyr, maskinutleie og rådgivning. Et høyere løft for hvert prosjekt.</p>
+        <p style="margin-top:16px;max-width:36ch">Kvalitetssalg av anleggsutstyr, maskinutleie og rådgivning, med oppfølging etter kjøpet.</p>
       </div>
       <div><p class="label" style="color:var(--on-ink)">Tilbud</p><ul><li><a href="#maskiner">Nye maskiner</a></li><li><a href="#maskiner">Brukte maskiner</a></li><li><a href="#utleie">Utleie</a></li><li><a href="#kjemi">Kjemi</a></li></ul></div>
       <div><p class="label" style="color:var(--on-ink)">Selskapet</p><ul><li><a href="#radgivning">Rådgivning</a></li><li><a href="#finansiering">Finansiering</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
