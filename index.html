@@ -135,6 +135,15 @@ button { font: inherit; color: inherit; }
 @media (max-width: 860px) { .hero-copy { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) { .hero-actions .btn { flex: 1 1 100%; } }
 
+/* Partnere: navn i lik stil til vi har logofilene fra partnerne */
+.partners { padding-block: clamp(40px, 6vw, 72px); border-bottom: 1px solid var(--line); }
+.partners-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 24px; }
+.partners-head h2 { font-size: clamp(1.375rem, 2.6vw, 1.75rem); line-height: 1.1; letter-spacing: -0.015em; }
+.partners-head p { color: var(--muted); font-size: 0.9375rem; }
+.partner-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.partner-grid li { display: grid; place-items: center; min-height: 96px; padding: 16px 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; font: 800 clamp(0.9375rem, 1.5vw, 1.125rem)/1.15 var(--f-head); font-stretch: 108%; letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
+@media (max-width: 760px) { .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .partner-grid li { min-height: 80px; } }
+
 /* Slik jobber vi: tre trinn i rekkefølge */
 .approach { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; list-style: none; margin: 0; padding: 0; counter-reset: ap; }
 .approach li:nth-child(1) { grid-column: 1; grid-row: 1; }
@@ -302,6 +311,27 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="band--surface partners" aria-labelledby="partnere-h">
+    <div class="wrap">
+      <div class="partners-head">
+        <h2 id="partnere-h">Merker og partnere vi jobber med</h2>
+        <p>Forhandler, agent og samarbeidspartner.</p>
+      </div>
+      <ul class="partner-grid">
+        <li>Brage Finans</li>
+        <li>Nord-Solution</li>
+        <li>Liebherr</li>
+        <li>Gjerstad</li>
+        <li>SE Equipment</li>
+        <li>Siljum</li>
+        <li>Gøtene UFO</li>
+        <li>Toyota</li>
+        <li>Workinn Rental</li>
+        <li>Arctic Sales and Supply</li>
+      </ul>
     </div>
   </section>
 
