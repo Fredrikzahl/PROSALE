@@ -9,7 +9,7 @@
 <meta name="description" content="PROSALE: salg av anleggsutstyr, nye og brukte maskiner, utleie via Workinn Rental, rådgivning, rengjøringskjemi, finansiering og forsikring.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 /* Layout: vekslende mørke og lyse bånd, maks 1200px innhold, Bolt-trekk + polar navy fra Zahlove */
 :root {
@@ -18,20 +18,20 @@
   --ink-line: #1c2640;
   --on-ink: #f8f6fe;
   --on-ink-muted: #a3abc2;
-  --lime: #c8f031;
-  --on-lime: #04091a;
+  --gold: #d9b77a;
+  --on-gold: #04091a;
   --deep-sea: #0f304a;
-  --ice: #7fb3d9;
+  --ice: #73aecc;
 
   --bg: #f8f6fe;
   --surface: #ffffff;
   --text: #04091a;
   --muted: #5a6278;
   --line: #e3e0ee;
-  --accent-text: #4a6b00;
-  --tag-bg: #eef3dc;
+  --accent-text: #8a6a2c;
+  --tag-bg: #f5eddd;
 
-  --f-display: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --f-display: "Cinzel", "Trajan Pro", Georgia, "Times New Roman", serif;
   --f-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --r-md: 12px; --r-lg: 20px;
@@ -41,12 +41,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #070d1f; --surface: #0e1730; --text: #f8f6fe; --muted: #a3abc2;
-    --line: #1f2a47; --accent-text: #c8f031; --tag-bg: #1a2410; color-scheme: dark;
+    --line: #1f2a47; --accent-text: #d9b77a; --tag-bg: #2a2416; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #070d1f; --surface: #0e1730; --text: #f8f6fe; --muted: #a3abc2;
-  --line: #1f2a47; --accent-text: #c8f031; --tag-bg: #1a2410; color-scheme: dark;
+  --line: #1f2a47; --accent-text: #d9b77a; --tag-bg: #2a2416; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -56,7 +56,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.6 var(--f-body); -webkit-font-smoothing: antialiased; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--ink); }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
 
 .wrap { max-width: 1200px; margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
 .band { padding-block: clamp(64px, 9vw, 120px); }
@@ -67,8 +67,8 @@ a { color: inherit; }
 .label--muted { color: var(--muted); }
 .band--ink .label--muted { color: var(--on-ink-muted); }
 h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; }
-h2 { font-size: clamp(2rem, 4.6vw, 2.75rem); font-weight: 800; line-height: 1; letter-spacing: -0.025em; font-variation-settings: "wdth" 108; }
-h3 { font-size: 1.375rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+h2 { font-size: clamp(2rem, 4.6vw, 2.75rem); font-weight: 600; line-height: 1.08; letter-spacing: 0.01em; }
+h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; }
 p { margin: 0; }
 .lede { font-size: 1.1875rem; line-height: 1.55; color: var(--muted); max-width: 60ch; }
 .band--ink .lede { color: var(--on-ink-muted); }
@@ -76,12 +76,12 @@ p { margin: 0; }
 
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font: 600 0.9375rem/1 var(--f-body); text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .2s; }
 .btn:active { transform: translateY(1px); }
-.btn--lime { background: var(--lime); color: var(--on-lime); }
-.btn--lime:hover { background: var(--on-ink); }
+.btn--gold { background: var(--gold); color: var(--on-gold); }
+.btn--gold:hover { background: var(--on-ink); }
 .btn--ghost { border-color: var(--ink-line); color: var(--on-ink); background: transparent; }
-.btn--ghost:hover { border-color: var(--lime); color: var(--lime); }
+.btn--ghost:hover { border-color: var(--gold); color: var(--gold); }
 .btn--dark { background: var(--text); color: var(--bg); }
-.btn--dark:hover { background: var(--lime); color: var(--on-lime); }
+.btn--dark:hover { background: var(--gold); color: var(--on-gold); }
 .btn svg { width: 16px; height: 16px; }
 
 /* Header */
@@ -89,7 +89,8 @@ p { margin: 0; }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 68px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
 .brand svg { width: 34px; height: 34px; flex: none; }
-.wordmark { font: 800 1.0625rem/1 var(--f-display); font-variation-settings: "wdth" 125; letter-spacing: 0.32em; margin-right: -0.32em; }
+.wordmark { font: 500 1.1875rem/1 var(--f-display); letter-spacing: 0.36em; margin-right: -0.36em; color: var(--on-ink); white-space: nowrap; }
+.wordmark .lam { display: inline-block; line-height: normal; }
 .nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
 .nav-links a { text-decoration: none; font-size: 0.875rem; font-weight: 500; color: var(--on-ink-muted); transition: color .2s; }
 .nav-links a:hover { color: var(--on-ink); }
@@ -106,27 +107,36 @@ p { margin: 0; }
 .hero { background: var(--ink); color: var(--on-ink); position: relative; overflow: hidden; }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(32px, 5vw, 72px); align-items: end; padding-block: clamp(72px, 10vw, 136px) clamp(56px, 7vw, 96px); }
-.hero h1 { font-size: clamp(2.75rem, 7.4vw, 5.25rem); font-weight: 800; line-height: 0.93; letter-spacing: -0.035em; font-variation-settings: "wdth" 112; margin-block: 22px 26px; }
-.hero h1 em { font-style: normal; color: var(--lime); }
+.hero h1 { font-size: clamp(2.25rem, 5.6vw, 4.25rem); font-weight: 600; line-height: 1.02; letter-spacing: 0.01em; margin-block: 22px 26px; }
+.hero h1 em { font-style: normal; color: var(--gold); }
 .hero .lede { max-width: 52ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-.tagline { display: flex; align-items: center; gap: 14px; color: var(--ice); }
+.tagline { display: flex; align-items: center; gap: 14px; color: var(--gold); }
 .tagline::before { content: ""; width: 28px; height: 1px; background: currentColor; }
 
-.plate { background: color-mix(in srgb, var(--ink-raised) 88%, transparent); border: 1px solid var(--ink-line); border-radius: var(--r-lg); padding: 26px; display: grid; gap: 18px; box-shadow: 0 0 0 1px rgba(200,240,49,.06), 0 30px 80px -30px rgba(200,240,49,.18); backdrop-filter: blur(6px); }
+.plate { background: color-mix(in srgb, var(--ink-raised) 88%, transparent); border: 1px solid var(--ink-line); border-radius: var(--r-lg); padding: 26px; display: grid; gap: 18px; box-shadow: 0 0 0 1px rgba(217,183,122,.08), 0 30px 80px -30px rgba(217,183,122,.16); backdrop-filter: blur(6px); }
 .plate-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .plate-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 .plate-list li { display: grid; grid-template-columns: 28px minmax(0,1fr) auto; gap: 12px; align-items: center; padding: 13px 0; border-top: 1px solid var(--ink-line); font-size: 0.9375rem; }
 .plate-list a { text-decoration: none; }
-.plate-list a:hover { color: var(--lime); }
+.plate-list a:hover { color: var(--gold); }
 .plate-list .n { font: 500 0.75rem var(--f-mono); color: var(--on-ink-muted); }
-.plate-list .arrow { color: var(--lime); }
+.plate-list .arrow { color: var(--gold); }
+
+/* Logo-bånd i isblått */
+.logo-band { background: var(--ice); color: #ffffff; }
+.lockup { display: grid; justify-items: center; text-align: center; gap: 14px; padding-block: clamp(56px, 8vw, 96px); }
+.wordmark--xl { margin: 0; font-size: clamp(2rem, 7vw, 4rem); color: #ffffff; letter-spacing: 0.3em; margin-right: -0.3em; }
+.lockup-ridge { width: min(100%, 30rem); height: 20px; color: #ffffff; }
+.lockup-ridge use { vector-effect: non-scaling-stroke; }
+.lockup-tag { margin: 0; font: 500 0.8125rem/1 var(--f-body); letter-spacing: 0.32em; margin-right: -0.32em; text-transform: uppercase; }
+.lockup-text { margin: 10px 0 0; max-width: 46ch; color: var(--ink); font-size: 1.0625rem; }
 
 /* Slik jobber vi */
 .approach { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; counter-reset: ap; }
 @media (max-width: 900px) { .approach { grid-template-columns: minmax(0, 1fr); } }
 .approach li { counter-increment: ap; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; display: grid; gap: 10px; align-content: start; min-width: 0; }
-.approach li::before { content: counter(ap, decimal-leading-zero); font: 800 1.5rem/1 var(--f-display); font-variation-settings: "wdth" 112; color: var(--accent-text); }
+.approach li::before { content: counter(ap, decimal-leading-zero); font: 600 1.5rem/1 var(--f-display);  color: var(--accent-text); }
 .approach p { color: var(--muted); font-size: 0.9375rem; }
 
 /* Tjenester */
@@ -135,14 +145,14 @@ p { margin: 0; }
 .svc:hover { border-color: var(--text); transform: translateY(-2px); }
 .svc--wide { grid-column: span 3; }
 .svc--feature { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
-.svc--feature:hover { border-color: var(--lime); }
+.svc--feature:hover { border-color: var(--gold); }
 .svc--feature p { color: var(--on-ink-muted); }
 .svc p { color: var(--muted); font-size: 0.9375rem; }
 .svc-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--tag-bg); color: var(--accent-text); }
-.svc--feature .svc-icon { background: var(--lime); color: var(--on-lime); }
+.svc--feature .svc-icon { background: var(--gold); color: var(--on-gold); }
 .svc-icon svg { width: 22px; height: 22px; }
 .svc-more { font-size: 0.875rem; font-weight: 600; margin-top: 6px; color: var(--accent-text); }
-.svc--feature .svc-more { color: var(--lime); }
+.svc--feature .svc-more { color: var(--gold); }
 @media (max-width: 980px) { .services { grid-template-columns: repeat(2, minmax(0, 1fr)); } .svc, .svc--wide { grid-column: span 1; } .svc--feature { grid-column: span 2; } }
 @media (max-width: 620px) { .services { grid-template-columns: minmax(0,1fr); } .svc--feature { grid-column: span 1; } }
 
@@ -156,7 +166,7 @@ p { margin: 0; }
 .machine { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
 .machine-art { aspect-ratio: 16 / 9; max-width: 100%; background: linear-gradient(160deg, var(--deep-sea), var(--ink)); display: grid; place-items: center; position: relative; color: var(--ice); }
 .machine-art svg { width: 62%; height: auto; }
-.machine-art .flag { position: absolute; top: 14px; left: 14px; background: var(--lime); color: var(--on-lime); font: 600 0.6875rem/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; }
+.machine-art .flag { position: absolute; top: 14px; left: 14px; background: var(--gold); color: var(--on-gold); font: 600 0.6875rem/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; }
 .machine-art .ex { position: absolute; top: 14px; right: 14px; color: var(--on-ink-muted); font: 600 0.6875rem/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; }
 .machine-body { padding: 22px 24px 24px; display: grid; gap: 16px; align-content: start; }
 .spec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r-md); }
@@ -173,10 +183,10 @@ p { margin: 0; }
 .rental { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
 @media (max-width: 900px) { .rental { grid-template-columns: minmax(0, 1fr); } }
 .partner-badge { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--ink-line); border-radius: 999px; padding: 8px 16px 8px 8px; width: fit-content; }
-.partner-badge b { background: var(--lime); color: var(--on-lime); border-radius: 999px; padding: 4px 10px; font: 700 0.75rem var(--f-body); letter-spacing: .04em; }
+.partner-badge b { background: var(--gold); color: var(--on-gold); border-radius: 999px; padding: 4px 10px; font: 700 0.75rem var(--f-body); letter-spacing: .04em; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: step; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 18px; padding: 22px; background: var(--ink-raised); border: 1px solid var(--ink-line); border-radius: var(--r-lg); }
-.steps li::before { content: counter(step, decimal-leading-zero); font: 800 1.5rem/1 var(--f-display); color: var(--lime); font-variation-settings: "wdth" 112; }
+.steps li::before { content: counter(step, decimal-leading-zero); font: 600 1.5rem/1 var(--f-display); color: var(--gold);  }
 .steps h3 { font-size: 1.125rem; margin-bottom: 6px; }
 .steps p { color: var(--on-ink-muted); font-size: 0.9375rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
@@ -208,7 +218,7 @@ p { margin: 0; }
 .fin-card .placeholder { font: 500 0.8125rem var(--f-mono); color: var(--ice); border: 1px dashed var(--deep-sea); padding: 6px 10px; border-radius: 8px; width: fit-content; }
 .fin-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .fin-card li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; color: var(--on-ink-muted); font-size: 0.9375rem; }
-.fin-card li::before { content: ""; width: 8px; height: 8px; margin-top: 8px; background: var(--lime); transform: rotate(45deg); }
+.fin-card li::before { content: ""; width: 8px; height: 8px; margin-top: 8px; background: var(--gold); transform: rotate(45deg); }
 
 /* Kontakt */
 .contact { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
@@ -219,7 +229,7 @@ form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14p
 @media (max-width: 560px) { form { grid-template-columns: minmax(0, 1fr); } }
 label { font-size: 0.8125rem; font-weight: 600; }
 input, select, textarea { font: inherit; font-size: 0.9375rem; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; width: 100%; }
-input:focus, select:focus, textarea:focus { outline: 2px solid var(--lime); outline-offset: 0; border-color: transparent; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 0; border-color: transparent; }
 textarea { min-height: 120px; resize: vertical; }
 .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between; }
 .form-foot small { color: var(--muted); }
@@ -236,7 +246,7 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
 .foot .brand { color: var(--on-ink); }
 .foot ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
 .foot a { text-decoration: none; }
-.foot a:hover { color: var(--lime); }
+.foot a:hover { color: var(--gold); }
 .foot-bottom { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--ink-line); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
 </style>
 </head>
@@ -244,10 +254,7 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="mark" viewBox="0 0 64 64">
-      <polygon points="4,56 32,6 60,56 48,56 32,27 16,56" fill="currentColor"/>
-      <polygon points="22,56 32,38 42,56" fill="#c8f031"/>
-    </symbol>
+    <symbol id="ridge" viewBox="0 0 120 24"><path d="M0 20 L14 19 L22 17 L30 18 L38 15 L46 16 L52 12 L58 13 L63 6 L68 11 L74 10 L82 14 L90 13 L98 16 L108 17 L120 19" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
     <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="excavator" viewBox="0 0 240 120">
       <g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
@@ -282,8 +289,7 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
 <header class="site-header">
   <nav class="wrap nav" aria-label="Hovedmeny">
     <a class="brand" href="#top" aria-label="PROSALE, til toppen">
-      <svg aria-hidden="true"><use href="#mark"/></svg>
-      <span class="wordmark">PROSALE</span>
+      <span class="wordmark">PROS<span class="lam">V</span>LE</span>
     </a>
     <ul class="nav-links" id="nav-links">
       <li><a href="#maskiner">Maskiner</a></li>
@@ -293,7 +299,7 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
       <li><a href="#finansiering">Finansiering</a></li>
       <li><a href="#kontakt">Kontakt</a></li>
     </ul>
-    <a class="btn btn--lime nav-cta" href="#kontakt">Be om tilbud</a>
+    <a class="btn btn--gold nav-cta" href="#kontakt">Be om tilbud</a>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Meny</button>
   </nav>
 </header>
@@ -303,18 +309,18 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
     <canvas id="ridges" aria-hidden="true"></canvas>
     <div class="wrap hero-inner">
       <div>
-        <p class="label tagline">Et høyere løft</p>
+        <p class="label tagline">A higher standard</p>
         <h1>Salg av anleggsutstyr i en <em>klasse for seg selv.</em></h1>
         <p class="lede">PROSALE gir deg en gjennomtenkt løsning, ikke bare en maskin. Vi selger nye og brukte anleggsmaskiner, leier ut for Workinn Rental og gir råd fra planlegging til drift. Vi følger deg opp lenge etter at maskinen er levert.</p>
         <div class="hero-actions">
-          <a class="btn btn--lime" href="#maskiner">Se maskiner <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="btn btn--gold" href="#maskiner">Se maskiner <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <a class="btn btn--ghost" href="#utleie">Lei via Workinn Rental</a>
         </div>
       </div>
       <aside class="plate" aria-label="Dette gjør PROSALE">
         <div class="plate-head">
           <span class="label label--muted" style="color:var(--on-ink-muted)">Fra kjøp til drift</span>
-          <svg width="28" height="28" aria-hidden="true" style="color:var(--on-ink)"><use href="#mark"/></svg>
+          <svg width="64" height="14" viewBox="0 0 120 24" aria-hidden="true" style="color:var(--gold)"><use href="#ridge"/></svg>
         </div>
         <ul class="plate-list">
           <li><span class="n">A</span><a href="#maskiner">Nye og brukte maskiner</a><span class="arrow">→</span></li>
@@ -324,6 +330,15 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
           <li><span class="n">E</span><a href="#finansiering">Finansiering og forsikring</a><span class="arrow">→</span></li>
         </ul>
       </aside>
+    </div>
+  </section>
+
+  <section class="logo-band" aria-label="PROSALE">
+    <div class="wrap lockup">
+      <p class="wordmark wordmark--xl">PROS<span class="lam">V</span>LE</p>
+      <svg class="lockup-ridge" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true"><use href="#ridge"/></svg>
+      <p class="lockup-tag">A higher standard</p>
+      <p class="lockup-text">Salgsprosesser i en klasse for seg selv, gjennomtenkte løsninger og oppfølging du kan stole på.</p>
     </div>
   </section>
 
@@ -522,7 +537,7 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
       </div>
       <div class="finance">
         <article class="fin-card">
-          <p class="label" style="color:var(--lime)">Bankpartner</p>
+          <p class="label" style="color:var(--gold)">Bankpartner</p>
           <h3>Finansiering</h3>
           <span class="placeholder">[Navn på bankpartner]</span>
           <ul>
@@ -532,7 +547,7 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
           </ul>
         </article>
         <article class="fin-card">
-          <p class="label" style="color:var(--lime)">Forsikringspartner</p>
+          <p class="label" style="color:var(--gold)">Forsikringspartner</p>
           <h3>Forsikring</h3>
           <span class="placeholder">[Navn på forsikringspartner]</span>
           <ul>
@@ -580,7 +595,7 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="#top"><svg aria-hidden="true" style="width:30px;height:30px"><use href="#mark"/></svg><span class="wordmark">PROSALE</span></a>
+        <a class="brand" href="#top" aria-label="PROSALE"><span class="wordmark">PROS<span class="lam">V</span>LE</span></a>
         <p style="margin-top:16px;max-width:36ch">Kvalitetssalg av anleggsutstyr, maskinutleie og rådgivning, med oppfølging etter kjøpet.</p>
       </div>
       <div><p class="label" style="color:var(--on-ink)">Tilbud</p><ul><li><a href="#maskiner">Nye maskiner</a></li><li><a href="#maskiner">Brukte maskiner</a></li><li><a href="#utleie">Utleie</a></li><li><a href="#kjemi">Kjemi</a></li></ul></div>
@@ -612,6 +627,20 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
     msg.textContent = 'Takk, ' + navn + '. Dette er en forhåndsvisning, så forespørselen er ikke sendt.';
   });
 
+
+  /* Snur V til Λ i ordmerket og retter den inn på grunnlinjen */
+  function flipLam() {
+    var c = document.createElement('canvas').getContext('2d');
+    document.querySelectorAll('.wordmark .lam').forEach(function (el) {
+      var cs = getComputedStyle(el); c.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      var m = c.measureText('V');
+      if (m.fontBoundingBoxAscent === undefined) { el.style.transform = 'rotate(180deg)'; return; }
+      el.style.transform = 'translateY(' + (-(m.fontBoundingBoxDescent - m.fontBoundingBoxAscent + m.actualBoundingBoxAscent)).toFixed(2) + 'px) scaleY(-1)';
+    });
+  }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(flipLam);
+  window.addEventListener('resize', flipLam);
+
   /* Fjellrygger i hero, tegnet som konturlinjer */
   var c = document.getElementById('ridges'), ctx = c.getContext('2d');
   function draw() {
@@ -628,7 +657,7 @@ footer { background: var(--ink); color: var(--on-ink-muted); padding-block: 56px
               - 6 * Math.sin(u * 23 + i * 0.7) * (1 - t * 0.5) - 3 * Math.sin(u * 61 + i);
         x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = i === 0 ? 'rgba(200,240,49,0.55)' : 'rgba(127,179,217,' + (0.26 - t * 0.18).toFixed(3) + ')';
+      ctx.strokeStyle = i === 0 ? 'rgba(217,183,122,0.6)' : 'rgba(127,179,217,' + (0.26 - t * 0.18).toFixed(3) + ')';
       ctx.lineWidth = i === 0 ? 1.4 : 1;
       ctx.stroke();
     }

@@ -3,8 +3,8 @@ version: alpha
 name: PROSALE
 description: >
   Bolt-inspirert designsystem for PROSALE (anleggsutstyr, maskinsalg, utleie,
-  rådgivning, kjemi). Nesten svart blekk, lys fiolett-hvit flate, én limegrønn
-  aksent. Polare navy- og isblå toner og vid sperring i etiketter er hentet som
+  rådgivning, kjemi). Nesten svart blekk, lys fiolett-hvit flate og champagnegull
+  som aksent. Polare navy- og isblå toner og vid sperring i etiketter er hentet som
   inspirasjon fra Zahlove-profilen.
 colors:
   primary: "#04091A"
@@ -12,42 +12,39 @@ colors:
   ink-raised: "#0C1428"
   paper: "#F8F6FE"
   paper-raised: "#FFFFFF"
-  lime: "#C8F031"
-  lime-deep: "#4A6B00"
+  gold: "#D9B77A"
+  gold-deep: "#8A6A2C"
   deep-sea: "#0F304A"
-  ice: "#7FB3D9"
+  ice: "#73AECC"
   steel: "#5A6278"
   line: "#E3E0EE"
   on-ink: "#F8F6FE"
   on-ink-muted: "#A3ABC2"
-  on-lime: "#04091A"
+  on-gold: "#04091A"
 typography:
   display:
-    fontFamily: Archivo
-    fontSize: 4.5rem
-    fontWeight: 800
-    lineHeight: 0.95
-    letterSpacing: -0.03em
-    fontVariation: "'wdth' 112"
+    fontFamily: Cinzel
+    fontSize: 4.25rem
+    fontWeight: 600
+    lineHeight: 1.02
+    letterSpacing: 0.01em
   h2:
-    fontFamily: Archivo
+    fontFamily: Cinzel
     fontSize: 2.75rem
-    fontWeight: 800
-    lineHeight: 1.0
-    letterSpacing: -0.025em
-    fontVariation: "'wdth' 108"
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: 0.01em
   h3:
-    fontFamily: Archivo
-    fontSize: 1.375rem
-    fontWeight: 700
+    fontFamily: Cinzel
+    fontSize: 1.25rem
+    fontWeight: 600
     lineHeight: 1.15
-    letterSpacing: -0.01em
+    letterSpacing: 0.01em
   wordmark:
-    fontFamily: Archivo
-    fontSize: 1.125rem
-    fontWeight: 800
-    letterSpacing: 0.32em
-    fontVariation: "'wdth' 125"
+    fontFamily: Cinzel
+    fontSize: 1.1875rem
+    fontWeight: 500
+    letterSpacing: 0.36em
   body-md:
     fontFamily: Inter
     fontSize: 1rem
@@ -82,8 +79,8 @@ spacing:
   section: 120px
 components:
   button-primary:
-    backgroundColor: "{colors.lime}"
-    textColor: "{colors.on-lime}"
+    backgroundColor: "{colors.gold}"
+    textColor: "{colors.on-gold}"
     rounded: "{rounded.pill}"
     padding: 14px 24px
   button-primary-hover:
@@ -112,7 +109,7 @@ components:
     textColor: "{colors.steel}"
   link-on-light:
     backgroundColor: "{colors.paper-raised}"
-    textColor: "{colors.lime-deep}"
+    textColor: "{colors.gold-deep}"
   divider:
     backgroundColor: "{colors.line}"
     height: 1px
@@ -133,60 +130,63 @@ components:
 
 PROSALE er en leverandør av anleggsutstyr: salg av nye og brukte maskiner,
 utleie gjennom Workinn Rental, konsulentoppdrag, rengjøringskjemi for maskiner
-og finansiering og forsikring gjennom samarbeidspartnere.
+og finansiering og forsikring gjennom samarbeidspartnere. Målet er salgsprosesser
+i en klasse for seg selv, gjennomtenkte løsninger og oppfølging etter kjøpet.
 
-Uttrykket bygger på trekkene fra «Bolt»-designet på getdesign.md: et nesten svart
-blekk (#04091A) mot en lys, kjølig flate (#F8F6FE), tunge grotesk-overskrifter,
-Inter som brødtekst og én limegrønn aksent som bærer all interaksjon. Vi låner
-ikke Bolts merkevare, bare disse grunntrekkene.
+Logoen (valgt forslag 48) er ordmerket PROSΛLE i Cinzel med vid sperring.
+A-en har ingen tverrstrek og står som et fjell. Under navnet går en tynn
+fjellrygg, og under den slagordet «A HIGHER STANDARD». Logoen er inspirert av
+Zahlove-profilen, men er ikke en kopi.
 
-Fra Zahlove-profilen tar vi med oss stemningen, ikke logoen: det polare
-navy- og isblå spekteret, vidt sperrede versaletiketter og ideen om retning
-oppover («A Higher Direction»). For PROSALE blir det til «Et høyere løft»,
-og monogrammet er en fjelltopp som også leses som armen på en gravemaskin.
+Oppsettet bygger fortsatt på trekkene fra «Bolt»-designet: nesten svart blekk
+(#04091A) mot en lys, kjølig flate (#F8F6FE), Inter som brødtekst og én aksent
+som bærer interaksjonen. Aksenten er nå champagnegull fra forslag 39, og
+isblått fra forslag 33 brukes som merkebånd.
 
 ## Colors
 
-- **Ink (#04091A):** Hovedflate for mørke bånd, hero og bunntekst. All tekst på lyse flater.
-- **Paper (#F8F6FE):** Lys grunnflate. Kjølig, med et svakt fiolett skjær.
-- **Lime (#C8F031):** Eneste aksent. Primærknapper, aktiv tilstand, små markører. Aldri som brødtekstfarge på lys flate.
-- **Lime deep (#4A6B00):** Lime-familien når den må leses som tekst på lys flate.
-- **Deep sea (#0F304A) og Ice (#7FB3D9):** Sekundære toner fra polarpaletten. Brukes i illustrasjoner, konturlinjer og tagger.
-- **Steel (#5A6278):** Dempet tekst og metadata. Grått med blått skjær, aldri nøytral grå.
+- **Ink (#04091A):** Mørke bånd, hero og bunntekst. Tekst på lyse flater.
+- **Paper (#F8F6FE):** Lys grunnflate.
+- **Gold (#D9B77A):** Eneste aksent. Primærknapper, aktive tilstander, fjellryggen og slagordet på mørk flate.
+- **Gold deep (#8A6A2C):** Gull som tekst på lys flate.
+- **Ice (#73AECC):** Merkebåndet med hvitt ordmerke, som i forslag 33.
+- **Deep sea (#0F304A):** Illustrasjoner og tagger.
+- **Steel (#5A6278):** Dempet tekst og metadata.
 
 ## Typography
 
-- **Archivo** (variabel bredde) for overskrifter: 800 i vekt, litt utvidet bredde, tett sperring.
-- **Ordmerket** settes i Archivo 800 på full bredde med 0.32em sperring, som et ekko av Zahloves vide versaler.
-- **Inter** for brødtekst og etiketter. Etiketter er versaler med 0.22em sperring.
-- **JetBrains Mono** med tabulære tall for maskindata (årsmodell, driftstimer, vekt).
+- **Cinzel** for ordmerket og overskrifter. Ordmerket settes i 500 med 0.36em sperring og Λ i stedet for A.
+- **Inter** for brødtekst og etiketter. Slagordet settes i Inter 500, versaler, 0.32em sperring.
+- **JetBrains Mono** med tabulære tall for maskindata.
 
 ## Layout
 
-Innhold maks 1200px bredt med 16px minimum sidemarg. Seksjoner veksler mellom
-mørke og lyse bånd. Rutenett med `gap`, ikke marger. Kort stables til én kolonne
-under 720px.
+Innhold maks 1200px bredt med minst 16px sidemarg. Seksjoner veksler mellom
+mørke, lyse og ett isblått merkebånd. Rutenett med `gap`. Kort stables til én
+kolonne under 720px.
 
 ## Elevation & Depth
 
-Flatt. Dybde kommer fra fargebånd og 1px linjer, ikke skygger. Kun primærkortet
-i hero får en svak lime glød.
+Flatt. Dybde kommer fra fargebånd og 1px linjer. Kun kortet i hero får en svak
+gylden glød.
 
 ## Shapes
 
-Store radier (20px) på kort, pilleform på knapper og tagger. Monogrammet og
-konturlinjene er de eneste skarpe vinklene, og de skal være skarpe.
+Store radier (20px) på kort, pilleform på knapper og tagger. Fjellryggen er en
+tynn, skarp linje.
 
 ## Components
 
-- **Knapp, primær:** lime på blekk eller papir, pilleform.
+- **Knapp, primær:** gull på blekk eller papir, pilleform.
 - **Knapp, sekundær:** blekk med lys tekst, eller omriss på mørk flate.
-- **Maskinkort:** modellnavn, tagger for kategori, og en dataplate i mono med år, timer og vekt. Pris vises som «Pris på forespørsel» til reelle priser finnes.
+- **Merkebånd:** isblå flate med hvitt ordmerke, fjellrygg og slagord.
+- **Maskinkort:** modellnavn, tagger og en dataplate i mono. Pris vises som «Pris på forespørsel».
 - **Partnerkort:** for bank og forsikring, med plassholder for partnernavn.
 
 ## Do's and Don'ts
 
-- Gjør: bruk lime sparsomt, én tydelig handling per flate.
-- Gjør: skriv på norsk bokmål, kort og konkret.
+- Gjør: bruk gull sparsomt, én tydelig handling per flate.
+- Gjør: skriv på norsk bokmål. Slagordet «A HIGHER STANDARD» står på engelsk.
+- Ikke: sett en A med tverrstrek i ordmerket.
 - Ikke: kopier Bolts eller Zahloves logoer, navn eller bilder.
-- Ikke: finn på priser, telefonnumre eller adresser. Bruk tydelige plassholdere.
+- Ikke: finn på priser, telefonnumre eller adresser.
