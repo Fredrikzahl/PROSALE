@@ -7,31 +7,31 @@ description: >
   som aksent, i et Apple-inspirert oppsett med store sentrerte overskrifter og
   myke fliser. Ordmerket i Cinzel er inspirert av Zahlove-profilen.
 colors:
-  primary: "#04091A"
-  ink: "#04091A"
-  ink-raised: "#0C1428"
+  primary: "#0E0E10"
+  ink: "#0E0E10"
+  ink-raised: "#18181B"
   paper: "#F8F6FE"
   paper-raised: "#FFFFFF"
-  gold: "#D9B77A"
-  gold-deep: "#8A6A2C"
+  gold: "#FF6A1A"
+  gold-deep: "#FF8A4C"
   deep-sea: "#0F304A"
   steel: "#5A6278"
   line: "#E3E0EE"
-  on-ink: "#F8F6FE"
-  on-ink-muted: "#A3ABC2"
-  on-gold: "#04091A"
+  on-ink: "#FFFFFF"
+  on-ink-muted: "#A6A6AD"
+  on-gold: "#0E0E10"
 typography:
   display:
     fontFamily: Geist
     fontSize: 4rem
-    fontWeight: 600
-    lineHeight: 1.06
-    letterSpacing: -0.03em
+    fontWeight: 800
+    lineHeight: 1.02
+    letterSpacing: -0.035em
   h2:
     fontFamily: Geist
-    fontSize: 3.5rem
-    fontWeight: 600
-    lineHeight: 1.07
+    fontSize: 2.75rem
+    fontWeight: 800
+    lineHeight: 1.05
     letterSpacing: -0.028em
   h3:
     fontFamily: Geist
@@ -67,7 +67,7 @@ typography:
 rounded:
   sm: 6px
   md: 12px
-  lg: 28px
+  lg: 10px
   pill: 999px
 spacing:
   xs: 4px
@@ -107,7 +107,7 @@ components:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.steel}"
   link-on-light:
-    backgroundColor: "{colors.paper-raised}"
+    backgroundColor: "{colors.ink-raised}"
     textColor: "{colors.gold-deep}"
   divider:
     backgroundColor: "{colors.line}"
@@ -129,66 +129,56 @@ components:
 
 PROSALE er en leverandør av anleggsutstyr: salg av nye og brukte maskiner,
 utleie gjennom Workinn Rental, konsulentoppdrag, rengjøringskjemi for maskiner
-og finansiering og forsikring gjennom samarbeidspartnere. Målet er salgsprosesser
-i en klasse for seg selv, gjennomtenkte løsninger og oppfølging etter kjøpet.
+og finansiering og forsikring gjennom samarbeidspartnere.
 
-Logoen (valgt forslag 48) er ordmerket PROSΛLE i Cinzel med vid sperring.
-A-en har ingen tverrstrek og står som et fjell. Under navnet går en tynn
-fjellrygg, og under den slagordet «A HIGHER STANDARD». Logoen er inspirert av
-Zahlove-profilen, men er ikke en kopi.
+Uttrykket er inspirert av strømmetjenester: alltid mørk flate (#0E0E10), et
+bilde i full bredde øverst med budskapet nede til venstre, og maskiner vist i
+rader med kort som rulles sidelengs. Aksenten er signaloransje (#FF6A1A), som
+på anleggsmaskiner. Fargenøklene heter fortsatt gold og gold-deep i tokenlisten,
+men verdiene er oransje.
 
-Oppsettet bygger fortsatt på trekkene fra «Bolt»-designet: nesten svart blekk
-(#04091A) mot en lys, kjølig flate (#F8F6FE), Geist som brødtekst og én aksent
-som bærer interaksjonen. Aksenten er champagnegull fra forslag 39.
-Det isblå merkebåndet er tatt bort.
+Logoen er ordmerket PROSΛLE i Cinzel med vid sperring. Under navnet går
+topplinjen av en tagget, symmetrisk fjellvegg i Lofotveggen-stil, i oransje.
+Linjen er flat ut mot sidene og har bratte tinder samlet i midten. Under den
+står slagordet «A HIGHER STANDARD» i hvitt.
 
 ## Colors
 
-- **Ink (#04091A):** Mørke bånd, hero og bunntekst. Tekst på lyse flater.
-- **Paper (#F8F6FE):** Lys grunnflate.
-- **Gold (#D9B77A):** Eneste aksent. Primærknapper og aktive tilstander.
-- **Gold deep (#8A6A2C):** Gull som tekst på lys flate.
-- **Deep sea (#0F304A):** Illustrasjoner og tagger.
-- **Steel (#5A6278):** Dempet tekst og metadata.
+- **Ink (#0E0E10):** Grunnflaten på hele siden.
+- **Ink raised (#18181B):** Kort og fliser.
+- **Accent (#FF6A1A):** Fjellinjen, «Be om tilbud», merker på kort og nummer i trinn.
+- **Accent text (#FF8A4C):** Oransje tekst på mørk flate.
+- **Hvit knapp:** Hovedhandlingen i toppbildet, som i strømmetjenester.
 
 ## Typography
 
-- **Systemskrift (SF Pro på Apple-enheter, ellers Geist)** for overskrifter og brødtekst. Overskrifter i 600 med tett sperring, sentrert. Dette er Apple-uttrykket.
-- **Cinzel** bare i ordmerket, med Optima, Candara eller Palatino som reserveskrift. Ordmerket settes i 500 med 0.36em sperring og Λ i stedet for A.
-- **Geist** for brødtekst og etiketter. Slagordet settes i Geist 500, versaler, 0.32em sperring.
-- **JetBrains Mono** med tabulære tall for maskindata.
+- **Geist** 800 med tett sperring for overskrifter, og 400 for brødtekst.
+- **Cinzel** bare i ordmerket, 500, 0.36em sperring og Λ i stedet for A.
 
 ## Layout
 
-Innhold maks 1200px bredt med minst 16px sidemarg. Seksjoner veksler mellom
-mørke og lyse bånd. Rutenett med `gap`. Aldri tre like kort på
-rad: bruk to kolonner i sikksakk eller et skjevt rutenett der ett kort er større.
-Alt stables til én kolonne på mobil.
+Innholdet går i full bredde med 4 vw sidemarg. Maskiner vises i rader som rulles
+sidelengs på mobil. Trinnene i «Slik jobber vi» har store konturtall. Alt stables
+til én kolonne på mobil.
 
 ## Elevation & Depth
 
-Flatt. Dybde kommer fra fargebånd og 1px linjer. Kun kortet i hero får en svak
-gylden glød.
+Flatt. Kort løftes og skaleres litt ved hover på enheter med mus.
 
 ## Shapes
 
-Store radier (28px) på fliser, pilleform på knapper og tagger. Fjellryggen er en
-tynn, skarp linje.
+Små radier (6 til 10px) på knapper og kort.
 
 ## Components
 
-- **Knapp, primær:** gull på blekk eller papir, pilleform.
-- **Knapp, sekundær:** blekk med lys tekst, eller omriss på mørk flate.
-- **Logo:** en tynn, symmetrisk topplinje av en tagget fjellvegg i Lofotveggen-stil står over ordmerket. Linjen er flat ut mot sidene, og tindene er samlet i midten. Slagordet står under. Alt har samme farge som teksten.
-- **Knapper:** minst 48px høye (44px i header og faner), hover bare på enheter med mus.
-- **Maskinkort:** modellnavn, tagger og en dataplate i mono. Pris vises som «Pris på forespørsel».
-- **Partnerkort:** for bank og forsikring, med plassholder for partnernavn.
+- **Logo:** ordmerke med oransje fjellinje under og hvitt slagord.
+- **Knapper:** minst 48px høye (44px i menyen), hover bare på enheter med mus.
+- **Maskinkort:** bilde, modellnavn, nøkkeltall og en handling. Pris vises som «Pris på forespørsel».
+- **Partnerrad:** partnernavn som brikker til logofilene finnes.
 
 ## Do's and Don'ts
 
-- Gjør: bruk gull sparsomt, én tydelig handling per flate.
 - Gjør: skriv på norsk bokmål. Slagordet «A HIGHER STANDARD» står på engelsk.
 - Ikke: sett en A med tverrstrek i ordmerket.
-- Ikke: bruk Inter, Georgia eller Times New Roman.
-- Ikke: kopier Bolts eller Zahloves logoer, navn eller bilder.
+- Ikke: kopier logoer, navn eller bilder fra Netflix, Bolt, Zahlove eller partnerne.
 - Ikke: finn på priser, telefonnumre eller adresser.

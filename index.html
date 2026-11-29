@@ -9,85 +9,66 @@
 <meta name="description" content="PROSALE: salg av anleggsutstyr, nye og brukte maskiner, utleie via Workinn Rental, rådgivning, rengjøringskjemi, finansiering og forsikring.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Geist:wght@400;500;600;700;800;900&display=swap">
 <style>
-/* Apple-inspirert: store sentrerte overskrifter, mye luft, lyse flater som veksler mellom hvitt og lys grå,
-   myke fliser med store radier. Merkefargene blekk og gull beholdes. Cinzel brukes bare i ordmerket. */
+/* Strømmetjeneste-inspirert: mørk flate, bilde i full bredde med budskapet over,
+   rader med maskinkort som rulles sidelengs. Aksenten er signaloransje fra anleggsmaskiner.
+   Cinzel brukes bare i ordmerket. Siden er alltid mørk. */
 :root {
-  --ink: #04091a;          /* faste mørke bånd, like i begge tema */
-  --ink-raised: #111a33;
-  --ink-line: #222c47;
-  --on-ink: #f5f5f7;
-  --on-ink-muted: #a1a6b8;
-  --gold: #d9b77a;
-  --on-gold: #04091a;
-  --deep-sea: #0f304a;
-
-  --bg: #ffffff;
-  --alt: #f5f5f7;
-  --surface: #ffffff;
-  --tile: #f5f5f7;
-  --text: #1d1d1f;
-  --muted: #6e6e73;
-  --line: #d2d2d7;
-  --accent-text: #8a6a2c;
-  --tag-bg: #f5eddd;
+  --bg: #0e0e10;
+  --raised: #18181b;
+  --raised-2: #232327;
+  --line: #2e2e33;
+  --text: #ffffff;
+  --muted: #a6a6ad;
+  --dim: #75757d;
+  --accent: #ff6a1a;
+  --accent-hover: #ff8540;
+  --on-accent: #0e0e10;
+  --accent-text: #ff8a4c;
+  --scrim: 14, 14, 16;
 
   --f-logo: "Cinzel", "Trajan Pro", "Optima", "Candara", "Palatino Linotype", serif;
-  --f-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Geist", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
-  --f-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
-  --r-md: 14px; --r-lg: 28px;
-  --head-h: 56px;
-  --gutter-l: max(20px, env(safe-area-inset-left, 0px));
-  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+  --f-sans: "Geist", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --r-sm: 6px; --r-md: 10px;
+  --head-h: 64px;
+  --gutter-l: max(20px, env(safe-area-inset-left, 0px), 4vw);
+  --gutter-r: max(20px, env(safe-area-inset-right, 0px), 4vw);
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #000000; --alt: #0b0f1c; --surface: #161a26; --tile: #161a26; --text: #f5f5f7; --muted: #a1a1a6;
-    --line: #2c3142; --accent-text: #d9b77a; --tag-bg: #2a2416; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #000000; --alt: #0b0f1c; --surface: #161a26; --tile: #161a26; --text: #f5f5f7; --muted: #a1a1a6;
-  --line: #2c3142; --accent-text: #d9b77a; --tag-bg: #2a2416; color-scheme: dark;
-}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; } }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--head-h) + env(safe-area-inset-top, 0px) + 12px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--head-h) + env(safe-area-inset-top, 0px) + 12px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.47 var(--f-sans); letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; overflow-x: clip; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--ink); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.55 var(--f-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 4px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.wrap { max-width: 1080px; margin-inline: auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
-.band { padding-block: clamp(72px, 11vw, 140px); background: var(--bg); }
-.band--alt { background: var(--alt); }
-.band--ink { background: var(--ink); color: var(--on-ink); }
-
+.wrap { padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.band { padding-block: clamp(56px, 8vw, 104px); }
 h1, h2, h3 { font-family: var(--f-sans); text-wrap: balance; margin: 0; }
-h2 { font-size: clamp(2.25rem, 5.6vw, 3.5rem); font-weight: 600; line-height: 1.07; letter-spacing: -0.028em; }
-h3 { font-size: 1.3125rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.75rem, 3.6vw, 2.75rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
+h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
 p { margin: 0; }
-.lede { font-size: clamp(1.1875rem, 2vw, 1.375rem); line-height: 1.4; color: var(--muted); max-width: 40em; letter-spacing: -0.015em; }
-.band--ink .lede { color: var(--on-ink-muted); }
-.section-head { display: grid; justify-items: center; text-align: center; gap: 18px; margin: 0 auto clamp(44px, 6vw, 72px); max-width: 820px; }
+.lede { font-size: clamp(1.0625rem, 1.6vw, 1.25rem); line-height: 1.5; color: var(--muted); max-width: 40em; }
+.section-head { display: grid; gap: 14px; margin-bottom: clamp(24px, 3vw, 36px); max-width: 760px; }
 
 /* Knapper: minst 44-48px høye, ingen 300ms-forsinkelse, hover bare der det finnes mus */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 26px; border-radius: 999px; font: 500 1.0625rem/1.1 var(--f-sans); letter-spacing: -0.01em; text-align: center; text-decoration: none; border: 1px solid transparent; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-appearance: none; appearance: none; user-select: none; transition: background-color .2s, color .2s, opacity .2s, transform .1s; }
-.btn:active { transform: scale(0.98); }
-.btn--gold { background: var(--gold); color: var(--on-gold); }
-.btn--dark { background: var(--text); color: var(--bg); }
-.link { display: inline-flex; align-items: center; gap: 4px; min-height: 48px; padding: 0 6px; font: 500 1.0625rem/1.1 var(--f-sans); color: var(--accent-text); text-decoration: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.band--ink .link, .hero .link { color: var(--gold); }
-.link::after { content: "›"; font-size: 1.3em; line-height: 1; transform: translateY(-1px); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 26px; border-radius: var(--r-sm); font: 700 1.0625rem/1 var(--f-sans); text-align: center; text-decoration: none; border: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-appearance: none; appearance: none; user-select: none; transition: background-color .15s, color .15s, transform .1s; }
+.btn:active { transform: scale(0.97); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn--accent { background: var(--accent); color: var(--on-accent); }
+.btn--glass { background: rgba(109, 109, 118, .55); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.btn--light { background: #fff; color: #0e0e10; }
 @media (hover: hover) {
-  .btn--gold:hover { background: #e6c993; }
-  .btn--dark:hover { opacity: .85; }
-  .link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .btn--accent:hover { background: var(--accent-hover); }
+  .btn--glass:hover { background: rgba(109, 109, 118, .38); }
+  .btn--light:hover { background: rgba(255,255,255,.8); }
 }
 button { font: inherit; color: inherit; }
 
@@ -95,183 +76,183 @@ button { font: inherit; color: inherit; }
 .wordmark { font: 500 1.1875rem/1 var(--f-logo); letter-spacing: 0.36em; margin-right: -0.36em; color: currentColor; white-space: nowrap; }
 .wordmark .lam { display: inline-block; line-height: normal; }
 
-/* Header: tynn og gjennomskinnelig */
-.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(4, 9, 26, .9); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); color: var(--on-ink); }
-.nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: var(--head-h); }
-.brand { display: inline-grid; justify-items: center; gap: 3px; text-decoration: none; min-height: 44px; align-content: center; color: var(--on-ink); }
-.brand-peak { width: 100%; height: 7px; overflow: visible; }
-.brand .wordmark { font-size: 0.9375rem; }
-.nav-links { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
-.nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; color: rgba(245,245,247,.8); transition: color .2s; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-@media (hover: hover) { .nav-links a:hover { color: #fff; } }
-.nav-cta { min-height: 44px; padding: 0 16px; font-size: 0.8125rem; }
-.menu-btn { display: none; align-items: center; justify-content: center; gap: 8px; font-size: 0.875rem; min-height: 44px; min-width: 44px; padding: 0 10px; background: none; border: 0; color: var(--on-ink); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* Header: gjennomsiktig over bildet, mørk når du har rullet */
+.site-header { position: sticky; top: 0; z-index: 50; color: var(--text); padding-top: env(safe-area-inset-top, 0px); background: linear-gradient(180deg, rgba(var(--scrim), .85) 0%, rgba(var(--scrim), 0) 100%); transition: background-color .3s; }
+.site-header.is-scrolled { background-color: var(--bg); }
+.nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); height: var(--head-h); }
+.brand { display: inline-grid; justify-items: center; gap: 3px; text-decoration: none; min-height: 44px; align-content: center; color: var(--text); flex: none; }
+.brand-peak { width: 100%; height: 8px; overflow: visible; color: var(--accent); }
+.brand .wordmark { font-size: 1rem; }
+.nav-links { display: flex; gap: 0; list-style: none; margin: 0; padding: 0; }
+.nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; font-size: 0.875rem; font-weight: 500; color: #e5e5e5; transition: color .2s; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { .nav-links a:hover { color: var(--muted); } }
+.nav-cta { margin-left: auto; min-height: 44px; padding: 0 18px; font-size: 0.875rem; }
+.menu-btn { display: none; margin-left: auto; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 0 10px; background: none; border: 0; color: var(--text); font-size: 0.9375rem; font-weight: 600; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .menu-btn .bars { width: 18px; height: 12px; position: relative; }
-.menu-btn .bars::before, .menu-btn .bars::after { content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor; transition: transform .25s, top .25s; }
-.menu-btn .bars::before { top: 2px; } .menu-btn .bars::after { top: 9px; }
-.menu-btn[aria-expanded="true"] .bars::before { top: 5.5px; transform: rotate(45deg); }
-.menu-btn[aria-expanded="true"] .bars::after { top: 5.5px; transform: rotate(-45deg); }
+.menu-btn .bars::before, .menu-btn .bars::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: currentColor; transition: transform .25s, top .25s; }
+.menu-btn .bars::before { top: 2px; } .menu-btn .bars::after { top: 8px; }
+.menu-btn[aria-expanded="true"] .bars::before { top: 5px; transform: rotate(45deg); }
+.menu-btn[aria-expanded="true"] .bars::after { top: 5px; transform: rotate(-45deg); }
 @media (max-width: 960px) {
   .nav-links, .nav-cta { display: none; }
   .menu-btn { display: inline-flex; }
-  .nav-links.open { display: grid; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100dvh - var(--head-h) - env(safe-area-inset-top, 0px)); overflow-y: auto; overscroll-behavior: contain; background: rgba(4, 9, 26, .97); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); padding: 12px var(--gutter-r) 32px var(--gutter-l); gap: 0; }
-  .nav-links.open a { display: flex; min-height: 52px; padding: 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; color: var(--on-ink); }
+  .nav-links.open { display: grid; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100dvh - var(--head-h) - env(safe-area-inset-top, 0px)); overflow-y: auto; overscroll-behavior: contain; background: var(--bg); padding: 8px var(--gutter-r) 28px var(--gutter-l); border-top: 1px solid var(--line); }
+  .nav-links.open a { display: flex; min-height: 52px; padding: 0; font-size: 1.25rem; font-weight: 700; color: var(--text); border-bottom: 1px solid var(--line); }
   .nav-links.open .menu-cta { margin-top: 20px; }
-  .nav-links.open .menu-cta a { justify-content: center; background: var(--gold); color: var(--on-gold); border-radius: 999px; font-size: 1.0625rem; font-weight: 500; letter-spacing: -0.01em; }
+  .nav-links.open .menu-cta a { justify-content: center; background: var(--accent); color: var(--on-accent); border-radius: var(--r-sm); border: 0; font-size: 1.0625rem; }
 }
 .menu-cta { display: none; }
 @media (max-width: 960px) { .nav-links.open .menu-cta { display: block; } }
 
-/* Hero: sentrert logo og budskap, bildet stort under */
-.hero { background: var(--ink); color: var(--on-ink); overflow: hidden; }
-.hero-inner { display: grid; justify-items: center; text-align: center; padding-block: clamp(64px, 9vw, 112px) 0; }
-.lockup { display: inline-grid; justify-items: center; width: fit-content; max-width: 100%; color: var(--on-ink); }
-.wordmark--xl { font-size: clamp(2.4rem, 10vw, 6.25rem); letter-spacing: 0.3em; margin-right: -0.3em; font-weight: 500; }
-.lockup-peak { width: 100%; height: auto; overflow: visible; margin-bottom: clamp(10px, 1.6vw, 18px); }
-.lockup-tag { margin-top: clamp(6px, 1vw, 12px); font: 500 clamp(0.6875rem, 1.2vw, 0.875rem)/1 var(--f-sans); letter-spacing: 0.32em; margin-right: -0.32em; text-transform: uppercase; white-space: nowrap; }
-.hero h1 { margin-top: clamp(48px, 7vw, 80px); font-size: clamp(2.25rem, 5.4vw, 4rem); font-weight: 600; line-height: 1.06; letter-spacing: -0.03em; max-width: 15em; }
-.hero .lede { margin-top: 18px; color: var(--on-ink-muted); max-width: 34em; }
-.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 24px; margin-top: 32px; }
-.hero-shot { margin: clamp(48px, 7vw, 80px) auto 0; max-width: 1280px; padding-inline: var(--gutter-l) var(--gutter-r); }
-.hero-shot img { width: 100%; height: auto; aspect-ratio: 16 / 8; object-fit: cover; object-position: 60% 50%; border-radius: var(--r-lg) var(--r-lg) 0 0; }
-@media (max-width: 600px) { .hero-shot { padding-inline: 0; } .hero-shot img { border-radius: 0; aspect-ratio: 4 / 3; } }
+/* Hero: bilde i full bredde, budskapet nede til venstre */
+.hero { position: relative; margin-top: calc(-1 * (var(--head-h) + env(safe-area-inset-top, 0px))); min-height: min(92svh, 880px); display: grid; align-items: end; isolation: isolate; overflow: hidden; }
+.hero-photo { position: absolute; inset: 0; z-index: -1; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 68% 40%; }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background:
+  linear-gradient(77deg, rgba(var(--scrim), .92) 0%, rgba(var(--scrim), .6) 38%, rgba(var(--scrim), 0) 72%),
+  linear-gradient(0deg, rgba(var(--scrim), 1) 0%, rgba(var(--scrim), .55) 22%, rgba(var(--scrim), 0) 48%); }
+.hero-inner { padding-top: calc(var(--head-h) + 96px); padding-bottom: clamp(48px, 8vw, 104px); max-width: 760px; box-sizing: content-box; }
+.lockup { display: inline-grid; justify-items: center; width: fit-content; max-width: 100%; }
+.wordmark--xl { font-size: clamp(2.2rem, 7.4vw, 5.25rem); letter-spacing: 0.3em; margin-right: -0.3em; }
+.lockup-peak { width: 100%; height: auto; overflow: visible; color: var(--accent); margin-top: clamp(6px, 1vw, 12px); }
+.lockup-tag { margin-top: clamp(10px, 1.4vw, 16px); font: 600 clamp(0.6875rem, 1.1vw, 0.875rem)/1 var(--f-sans); letter-spacing: 0.32em; margin-right: -0.32em; text-transform: uppercase; white-space: nowrap; }
+.hero h1 { margin-top: clamp(28px, 4vw, 44px); font-size: clamp(2rem, 4.6vw, 3.5rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; max-width: 14em; }
+.hero .lede { margin-top: 16px; color: #d4d4d8; max-width: 32em; text-shadow: 0 1px 12px rgba(0,0,0,.4); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+@media (max-width: 480px) { .hero-actions .btn { flex: 1 1 100%; } }
 
-/* Partnere: navn i lik stil til vi har logofilene fra partnerne */
-.partners { padding-block: clamp(48px, 6vw, 72px); background: var(--bg); }
-.partners-head { text-align: center; margin-bottom: 28px; }
-.partners-head h2 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; }
-.partners-head p { color: var(--muted); font-size: 0.9375rem; margin-top: 4px; }
-.partner-grid { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px clamp(28px, 4vw, 52px); max-width: 960px; }
-.partner-grid li { font-size: clamp(1.0625rem, 1.8vw, 1.3125rem); font-weight: 600; letter-spacing: -0.02em; color: var(--muted); white-space: nowrap; }
+/* Partnere */
+.partners { padding-block: 8px 40px; }
+.partners-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 16px; }
+.partners-head h2 { font-size: 1.25rem; letter-spacing: -0.02em; }
+.partners-head p { color: var(--dim); font-size: 0.875rem; }
+.partner-grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.partner-grid li { display: inline-flex; align-items: center; min-height: 52px; padding: 0 20px; background: var(--raised); border-radius: var(--r-md); font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; color: #e5e5e5; white-space: nowrap; }
 
-/* Slik jobber vi: tre trinn uten kort */
-.approach { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 5vw, 64px); list-style: none; margin: 0; padding: 0; counter-reset: ap; text-align: center; }
-@media (max-width: 800px) { .approach { grid-template-columns: minmax(0, 1fr); max-width: 420px; margin-inline: auto; } }
-.approach li { counter-increment: ap; display: grid; justify-items: center; gap: 10px; }
-.approach li::before { content: counter(ap); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--text); color: var(--bg); font-weight: 600; font-size: 1.0625rem; margin-bottom: 6px; }
-.approach p { color: var(--muted); }
+/* Rader som rulles sidelengs */
+.row { padding-block: 20px 36px; }
+.row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.row-head h2 { font-size: clamp(1.25rem, 2vw, 1.5rem); letter-spacing: -0.02em; }
+.row-head p { color: var(--dim); font-size: 0.875rem; }
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(260px, 30vw, 420px); gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter-l); padding: 8px var(--gutter-r) 20px var(--gutter-l); margin: -8px 0 -20px; list-style: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: start; }
+.title-card { position: relative; display: grid; grid-template-rows: auto 1fr; height: 100%; border-radius: var(--r-md); overflow: hidden; background: var(--raised); text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) { .title-card:hover { transform: scale(1.04); box-shadow: 0 18px 40px rgba(0,0,0,.6); z-index: 2; } }
+.title-card .art { aspect-ratio: 16 / 9; position: relative; background: linear-gradient(160deg, #1d2a3a, #0e0e10); }
+.title-card .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.title-card .badge { position: absolute; top: 10px; left: 10px; background: var(--accent); color: var(--on-accent); font-size: 0.75rem; font-weight: 800; padding: 4px 8px; border-radius: 4px; }
+.title-card .info { padding: 14px 16px 16px; display: grid; gap: 6px; align-content: start; }
+.title-card .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.title-card .meta b { color: #46d369; font-weight: 600; }
+.title-card .ask { font-size: 0.875rem; font-weight: 700; color: var(--accent-text); }
+.title-card--more { grid-template-rows: none; align-content: center; justify-items: start; gap: 10px; padding: 24px; background: var(--raised-2); }
+.title-card--more p { color: var(--muted); font-size: 0.9375rem; }
+.note { padding-top: 4px; font-size: 0.8125rem; color: var(--dim); }
 
-/* Maskiner */
-.machines-top { display: grid; justify-items: center; margin-bottom: clamp(32px, 4vw, 48px); }
-.machines-top .section-head { margin-bottom: 28px; }
-.tabs { display: inline-flex; background: var(--tile); border-radius: 999px; padding: 4px; }
-.tab { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 108px; border: 0; background: none; color: var(--text); font: 500 0.9375rem var(--f-sans); padding: 0 22px; border-radius: 999px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background-color .2s, box-shadow .2s; }
-.tab[aria-selected="true"] { background: var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 1px rgba(0,0,0,.06); }
-.grid-3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.grid-3 > :first-child { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-rows: auto; }
-.grid-3 > :first-child .machine-art { aspect-ratio: auto; min-height: 340px; height: 100%; }
-.grid-3 > :first-child .machine-body { align-content: center; padding: clamp(28px, 4vw, 48px); }
-.grid-3 > :first-child h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
-.grid-3--pair > :first-child { grid-column: auto; grid-template-columns: minmax(0, 1fr); }
-.grid-3--pair > :first-child .machine-art { aspect-ratio: 16 / 10; min-height: 0; }
-.grid-3--pair > :first-child .machine-body { padding: 28px; align-content: start; }
-.grid-3--pair > :first-child h3 { font-size: 1.3125rem; }
-@media (max-width: 800px) { .grid-3 { grid-template-columns: minmax(0, 1fr); } .grid-3 > :first-child { grid-template-columns: minmax(0, 1fr); } .grid-3 > :first-child .machine-art { aspect-ratio: 16 / 10; min-height: 0; height: auto; } .grid-3 > :first-child .machine-body { padding: 28px; } }
-.machine { background: var(--tile); border-radius: var(--r-lg); overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
-.machine-art { aspect-ratio: 16 / 10; position: relative; background: linear-gradient(160deg, var(--deep-sea), var(--ink)); overflow: hidden; }
-.machine-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.machine-art .flag { position: absolute; top: 16px; left: 16px; z-index: 1; background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #1d1d1f; font: 600 0.8125rem/1 var(--f-sans); padding: 7px 12px; border-radius: 999px; }
-.machine-body { padding: 28px; display: grid; gap: 16px; align-content: start; }
-.spec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
-.spec div { display: grid; gap: 2px; min-width: 0; }
-.spec dt { font-size: 0.8125rem; color: var(--muted); }
-.spec dd { margin: 0; font-size: 1.0625rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.machine-body .btn { justify-self: start; min-height: 44px; padding: 0 20px; font-size: 0.9375rem; }
-.note { margin-top: 28px; font-size: 0.875rem; color: var(--muted); text-align: center; }
+/* Slik jobber vi: tre trinn med store konturtall */
+.top3 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; counter-reset: t; }
+@media (max-width: 860px) { .top3 { grid-template-columns: minmax(0, 1fr); } }
+.top3 li { counter-increment: t; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; min-width: 0; }
+.top3 li::before { content: counter(t); font: 900 clamp(6rem, 11vw, 9.5rem)/0.8 var(--f-sans); letter-spacing: -0.06em; color: var(--bg); -webkit-text-stroke: 3px #595960; margin-right: -14px; position: relative; z-index: 0; }
+.top3 .card { position: relative; z-index: 1; background: var(--raised); border-radius: var(--r-md); padding: 22px; display: grid; gap: 6px; min-height: 140px; align-content: center; }
+.top3 p { color: var(--muted); font-size: 0.9375rem; }
 
-/* Utleie */
-.rental { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 88px); align-items: center; }
+/* Utleie: eget bånd med partnermerke */
+.feature { background: linear-gradient(90deg, #1c130e 0%, var(--bg) 70%); border-block: 1px solid var(--line); }
+.rental { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
 @media (max-width: 900px) { .rental { grid-template-columns: minmax(0, 1fr); } }
-.rental .section-head { justify-items: start; text-align: left; margin: 0; }
-.partner-badge { display: inline-flex; align-items: center; gap: 10px; font-size: 0.9375rem; color: var(--on-ink-muted); }
-.partner-badge b { background: var(--gold); color: var(--on-gold); border-radius: 999px; padding: 6px 12px; font-size: 0.875rem; font-weight: 600; }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: step; }
-.steps li { counter-increment: step; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 16px; padding: 24px; background: var(--ink-raised); border-radius: 22px; }
-.steps li::before { content: counter(step); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: var(--on-gold); font-weight: 600; font-size: 0.9375rem; }
-.steps h3 { font-size: 1.125rem; margin-bottom: 4px; }
-.steps p { color: var(--on-ink-muted); font-size: 0.9375rem; }
+.partner-badge { display: inline-flex; align-items: center; gap: 10px; font-size: 0.9375rem; color: var(--muted); }
+.partner-badge b { background: var(--accent); color: var(--on-accent); border-radius: 4px; padding: 4px 8px; font-size: 0.8125rem; font-weight: 800; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: step; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 16px; padding: 18px 20px; background: var(--raised); border-radius: var(--r-md); }
+.steps li::before { content: counter(step); font-weight: 800; font-size: 1.5rem; line-height: 1; color: var(--accent); }
+.steps h3 { font-size: 1.0625rem; margin-bottom: 2px; }
+.steps p { color: var(--muted); font-size: 0.9375rem; }
 
-/* Rådgivning */
-.consult { list-style: none; margin: 0 auto; padding: 8px clamp(24px, 4vw, 48px); max-width: 860px; background: var(--surface); border-radius: var(--r-lg); }
-.consult li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
-.consult li:last-child { border-bottom: 0; }
-.consult h3 { font-size: 1.0625rem; }
-.consult p { color: var(--muted); font-size: 1rem; }
-@media (max-width: 560px) { .consult li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
-.consult-cta { display: flex; justify-content: center; margin-top: 32px; }
+/* Rådgivning: liste som en episodeoversikt */
+.episodes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); max-width: 960px; counter-reset: ep; }
+.episodes li { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); counter-increment: ep; }
+.episodes li::before { content: counter(ep); font-size: 1.5rem; font-weight: 300; color: var(--dim); }
+.episodes p { color: var(--muted); font-size: 0.9375rem; }
+@media (max-width: 640px) { .episodes li { grid-template-columns: 36px minmax(0, 1fr); gap: 4px 16px; } .episodes li p { grid-column: 2; } }
+.after-list { margin-top: 28px; }
 
-/* Kjemi: ett stort kort og tre mindre */
-.chem { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); gap: 20px; }
-.chem > :first-child { grid-row: span 2; background: var(--ink); color: var(--on-ink); align-content: end; min-height: 320px; }
-.chem > :first-child p { color: var(--on-ink-muted); }
-.chem > :first-child .use { color: var(--gold); }
-.chem > :first-child h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+/* Kjemi */
+.chem { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); gap: 10px; }
+.chem > :first-child { grid-row: span 2; align-content: end; min-height: 300px; background: radial-gradient(120% 90% at 0% 100%, rgba(255,106,26,.28), transparent 60%), var(--raised); }
+.chem > :first-child h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 800; letter-spacing: -0.03em; }
 .chem > :last-child { grid-column: span 2; }
-@media (max-width: 860px) { .chem { grid-template-columns: minmax(0, 1fr); } .chem > :first-child { grid-row: auto; min-height: 240px; } .chem > :last-child { grid-column: auto; } }
-.chem-card { background: var(--tile); border-radius: var(--r-lg); padding: 32px; display: grid; gap: 8px; align-content: start; min-width: 0; }
-.chem-card .use { font-size: 0.875rem; font-weight: 600; color: var(--accent-text); }
-.chem-card p { color: var(--muted); }
-.chem-meta { margin-top: 28px; font-size: 0.9375rem; color: var(--muted); text-align: center; }
+@media (max-width: 860px) { .chem { grid-template-columns: minmax(0, 1fr); } .chem > :first-child { grid-row: auto; min-height: 220px; } .chem > :last-child { grid-column: auto; } }
+.chem-card { background: var(--raised); border-radius: var(--r-md); padding: 24px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.chem-card .use { font-size: 0.8125rem; font-weight: 700; color: var(--accent-text); }
+.chem-card p { color: var(--muted); font-size: 0.9375rem; }
+.chem-meta { margin-top: 18px; font-size: 0.875rem; color: var(--dim); }
 
 /* Finansiering */
-.finance { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.finance { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 1100px; }
 @media (max-width: 820px) { .finance { grid-template-columns: minmax(0, 1fr); } }
-.fin-card { background: var(--ink-raised); border-radius: var(--r-lg); padding: clamp(28px, 4vw, 48px); display: grid; gap: 18px; align-content: start; }
-.fin-card h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
-.fin-card .placeholder { font: 500 0.875rem var(--f-mono); color: var(--gold); border: 1px dashed #4a4030; padding: 6px 10px; border-radius: 8px; width: fit-content; }
-.fin-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-.fin-card li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; color: var(--on-ink-muted); }
-.fin-card li::before { content: "✓"; color: var(--gold); font-weight: 600; }
+.fin-card { background: var(--raised); border-radius: var(--r-md); padding: clamp(24px, 3.4vw, 40px); display: grid; gap: 16px; align-content: start; border-top: 3px solid var(--accent); }
+.fin-card h3 { font-size: clamp(1.375rem, 2.4vw, 1.75rem); font-weight: 800; letter-spacing: -0.02em; }
+.fin-card .placeholder { font-size: 0.875rem; color: var(--accent-text); border: 1px dashed #5a3a28; padding: 6px 10px; border-radius: 6px; width: fit-content; }
+.fin-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.fin-card li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; color: var(--muted); }
+.fin-card li::before { content: "✓"; color: var(--accent); font-weight: 700; }
 
 /* Kontakt */
-.contact-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 40px; margin: 0 0 40px; }
-.contact-facts div { display: flex; gap: 8px; font-size: 0.9375rem; }
-.contact-facts dt { color: var(--muted); }
+.contact { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 72px); align-items: start; max-width: 1200px; }
+@media (max-width: 900px) { .contact { grid-template-columns: minmax(0, 1fr); } }
+.contact-facts { display: grid; margin: 28px 0 0; border-top: 1px solid var(--line); }
+.contact-facts div { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 0.9375rem; }
+.contact-facts dt { color: var(--dim); }
 .contact-facts dd { margin: 0; color: var(--muted); }
-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; background: var(--surface); border-radius: var(--r-lg); padding: clamp(24px, 4vw, 44px); max-width: 760px; margin: 0 auto; }
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; background: var(--raised); border-radius: var(--r-md); padding: clamp(20px, 3vw, 36px); }
 .field { display: grid; gap: 6px; min-width: 0; }
 .field--full { grid-column: 1 / -1; }
 @media (max-width: 560px) { form { grid-template-columns: minmax(0, 1fr); } }
-label { font-size: 0.875rem; font-weight: 500; color: var(--muted); }
+label { font-size: 0.875rem; font-weight: 600; color: var(--muted); }
 /* 16px i felt hindrer at iOS zoomer inn ved fokus */
-input, select, textarea { font: inherit; font-size: 16px; letter-spacing: 0; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; min-height: 50px; width: 100%; -webkit-appearance: none; appearance: none; }
+input, select, textarea { font: inherit; font-size: 16px; color: var(--text); background: #333338; border: 1px solid transparent; border-radius: 6px; padding: 12px 14px; min-height: 50px; width: 100%; -webkit-appearance: none; appearance: none; }
 select { background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 20px) 22px, calc(100% - 15px) 22px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 40px; }
-input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); outline-offset: 0; border-color: transparent; }
-input[aria-invalid="true"] { border-color: #d70015; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--text); outline-offset: 0; }
+input[aria-invalid="true"] { border-color: var(--accent); }
 textarea { min-height: 130px; resize: vertical; }
+::placeholder { color: var(--dim); }
 .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between; }
-.form-foot small { color: var(--muted); font-size: 0.875rem; }
+.form-foot small { color: var(--dim); font-size: 0.875rem; }
 @media (max-width: 480px) { .form-foot .btn { flex: 1 1 100%; } }
-.form-msg { grid-column: 1 / -1; background: var(--tag-bg); color: var(--accent-text); border-radius: 12px; padding: 12px 14px; font-size: 0.9375rem; font-weight: 500; }
+.form-msg { grid-column: 1 / -1; background: #2a1a12; color: var(--accent-text); border-radius: 6px; padding: 12px 14px; font-size: 0.9375rem; font-weight: 600; }
 
-/* Footer: lys og liten, som en indeks */
-footer { background: var(--alt); color: var(--muted); padding-block: 40px 28px; font-size: 0.8125rem; border-top: 1px solid var(--line); }
-.foot { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 32px; }
+/* Footer */
+footer { color: var(--dim); padding-block: 48px 32px; font-size: 0.8125rem; border-top: 1px solid var(--line); }
+.foot { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 32px; max-width: 1100px; }
 @media (max-width: 760px) { .foot { grid-template-columns: minmax(0, 1fr); } }
-.foot .brand { color: var(--text); justify-self: start; }
-.foot h2 { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0; color: var(--text); }
+.foot .brand { justify-self: start; }
+.foot h2 { font-size: 0.875rem; font-weight: 600; letter-spacing: 0; color: var(--muted); }
 .foot ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; }
-.foot ul a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: none; }
-@media (hover: hover) { .foot ul a:hover { color: var(--text); text-decoration: underline; } }
-.foot-bottom { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+.foot ul a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; }
+@media (hover: hover) { .foot ul a:hover { text-decoration: underline; } }
+.foot-bottom { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; max-width: 1100px; }
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <!-- Fjellmerket: bare topplinjen av en symmetrisk, tagget fjellvegg i Lofotveggen-stil. Flatt ut mot sidene, tindene samlet i midten. -->
-    <symbol id="peak" viewBox="0 0 400 36">
-      <path d="M0 35 L92 35 L106 32 L114 33.5 L124 28 L132 31 L142 23 L150 27 L160 17 L168 23 L178 10 L187 17 L200 1 L213 17 L222 10 L232 23 L240 17 L250 27 L258 23 L268 31 L276 28 L286 33.5 L294 32 L308 35 L400 35" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-miterlimit="10" vector-effect="non-scaling-stroke"/>
+    <!-- Fjellmerket: topplinjen av en tagget fjellvegg i Lofotveggen-stil. Symmetrisk, flat ut mot sidene, bratte tinder samlet i midten. -->
+    <symbol id="peak" viewBox="0 0 400 48">
+      <path d="M0 47 L64 47 L80 43 L88 45.5 L100 36 L108 41 L120 27 L127 34 L138 16 L145 29 L156 10 L162 24 L174 5 L181 19 L190 11 L200 0 L210 11 L219 19 L226 5 L238 24 L244 10 L255 29 L262 16 L273 34 L280 27 L292 41 L300 36 L312 45.5 L320 43 L336 47 L400 47" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="12" vector-effect="non-scaling-stroke"/>
     </symbol>
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v5M10 6.2v.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   </defs>
 </svg>
 
-<header class="site-header">
+<header class="site-header" id="site-header">
   <nav class="wrap nav" aria-label="Hovedmeny">
     <a class="brand" href="#top" aria-label="PROSALE, til toppen">
-      <svg class="brand-peak" viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#peak"/></svg>
       <span class="wordmark" aria-hidden="true">PROS<span class="lam">V</span>LE</span>
+      <svg class="brand-peak" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#peak"/></svg>
     </a>
     <ul class="nav-links" id="nav-links">
       <li><a href="#maskiner">Maskiner</a></li>
@@ -282,127 +263,104 @@ footer { background: var(--alt); color: var(--muted); padding-block: 40px 28px; 
       <li><a href="#kontakt">Kontakt</a></li>
       <li class="menu-cta"><a href="#kontakt">Be om tilbud</a></li>
     </ul>
-    <a class="btn btn--gold nav-cta" href="#kontakt">Be om tilbud</a>
+    <a class="btn btn--accent nav-cta" href="#kontakt">Be om tilbud</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="bars" aria-hidden="true"></span><span>Meny</span></button>
   </nav>
 </header>
 
 <main id="top">
   <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-photo" aria-hidden="true"><img src="assets/img/hero.jpg" alt="" width="1600" height="893" fetchpriority="high"></div>
     <div class="wrap hero-inner">
       <div class="lockup">
-        <svg class="lockup-peak" viewBox="0 0 400 36" aria-hidden="true" focusable="false"><use href="#peak"/></svg>
         <p class="wordmark wordmark--xl"><span aria-hidden="true">PROS<span class="lam">V</span>LE</span><span class="sr-only">PROSALE</span></p>
+        <svg class="lockup-peak" viewBox="0 0 400 48" aria-hidden="true" focusable="false"><use href="#peak"/></svg>
         <p class="lockup-tag">A higher standard</p>
       </div>
       <h1 id="hero-h">Salg av anleggsutstyr i en klasse for seg selv.</h1>
       <p class="lede">Nye og brukte anleggsmaskiner, utleie for Workinn Rental og rådgivning fra planlegging til drift. Du får en gjennomtenkt løsning, og vi følger deg opp etter kjøpet.</p>
       <div class="hero-actions">
-        <a class="btn btn--gold" href="#maskiner">Se maskiner</a>
-        <a class="link" href="#utleie">Lei via Workinn Rental</a>
+        <a class="btn btn--light" href="#maskiner"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Se maskiner</a>
+        <a class="btn btn--glass" href="#utleie"><svg aria-hidden="true"><use href="#i-info"/></svg>Lei via Workinn Rental</a>
       </div>
     </div>
-    <figure class="hero-shot" style="margin-bottom:0"><img src="assets/img/hero.jpg" alt="Beltegraver på et fjellanlegg i skumring" width="1600" height="893" fetchpriority="high"></figure>
   </section>
 
-  <section class="partners" aria-labelledby="partnere-h">
-    <div class="wrap">
-      <div class="partners-head">
-        <h2 id="partnere-h">Merker og partnere vi jobber med</h2>
-        <p>Forhandler, agent og samarbeidspartner.</p>
-      </div>
-      <ul class="partner-grid">
-        <li>Brage Finans</li>
-        <li>Nord-Solution</li>
-        <li>Liebherr</li>
-        <li>Gjerstad</li>
-        <li>SE Equipment</li>
-        <li>Siljum</li>
-        <li>Gøtene UFO</li>
-        <li>Toyota</li>
-        <li>Workinn Rental</li>
-        <li>Arctic Sales and Supply</li>
+  <section class="wrap partners" aria-labelledby="partnere-h">
+    <div class="partners-head">
+      <h2 id="partnere-h">Merker og partnere</h2>
+      <p>Forhandler, agent og samarbeidspartner</p>
+    </div>
+    <ul class="partner-grid">
+      <li>Brage Finans</li>
+      <li>Nord-Solution</li>
+      <li>Liebherr</li>
+      <li>Gjerstad</li>
+      <li>SE Equipment</li>
+      <li>Siljum</li>
+      <li>Gøtene UFO</li>
+      <li>Toyota</li>
+      <li>Workinn Rental</li>
+      <li>Arctic Sales and Supply</li>
+    </ul>
+  </section>
+
+  <div id="maskiner">
+    <section class="row" aria-labelledby="nye-h">
+      <div class="wrap row-head"><h2 id="nye-h">Nye maskiner</h2><p>Full fabrikkgaranti</p></div>
+      <ul class="rail">
+        <li><a class="title-card" href="#kontakt" data-tema="Kjøp av ny maskin">
+          <div class="art"><span class="badge">NY</span><img src="assets/img/gravemaskin-14t.jpg" alt="Ny beltegraver på et anlegg i fjellet" width="1600" height="893" loading="lazy"></div>
+          <div class="info"><h3>Beltegraver, 14-tonnsklassen</h3><p class="meta"><span>14 t</span><span>Steg V</span><span>Fabrikkgaranti</span></p><span class="ask">Be om tilbud</span></div>
+        </a></li>
+        <li><a class="title-card" href="#kontakt" data-tema="Kjøp av ny maskin">
+          <div class="art"><span class="badge">NY</span><img src="assets/img/hjullaster.jpg" alt="Ny kompakt hjullaster" width="1600" height="893" loading="lazy"></div>
+          <div class="info"><h3>Hjullaster, kompakt</h3><p class="meta"><span>5–8 t</span><span>Steg V</span><span>Fabrikkgaranti</span></p><span class="ask">Be om tilbud</span></div>
+        </a></li>
+        <li><a class="title-card" href="#kontakt" data-tema="Kjøp av ny maskin">
+          <div class="art"><span class="badge">NY</span><img src="assets/img/dumper.jpg" alt="Ny rammestyrt dumper på anleggsvei" width="1600" height="893" loading="lazy"></div>
+          <div class="info"><h3>Rammestyrt dumper</h3><p class="meta"><span>6–9 t nyttelast</span><span>4WD</span><span>Fabrikkgaranti</span></p><span class="ask">Be om tilbud</span></div>
+        </a></li>
       </ul>
+    </section>
+
+    <section class="row" aria-labelledby="brukte-h">
+      <div class="wrap row-head"><h2 id="brukte-h">Brukte maskiner</h2><p>Kontrollert, med servicehistorikk</p></div>
+      <ul class="rail">
+        <li><a class="title-card" href="#kontakt" data-tema="Kjøp av brukt maskin">
+          <div class="art"><img src="assets/img/gravemaskin-21t-brukt.jpg" alt="Brukt beltegraver i 21-tonnsklassen" width="1600" height="893" loading="lazy"></div>
+          <div class="info"><h3>Beltegraver, 21-tonnsklassen</h3><p class="meta"><b>Kontrollert</b><span>2018</span><span>6 850 t</span></p><span class="ask">Spør om maskinen</span></div>
+        </a></li>
+        <li><a class="title-card" href="#kontakt" data-tema="Kjøp av brukt maskin">
+          <div class="art"><img src="assets/img/teleskoptruck-brukt.jpg" alt="Brukt teleskoptruck" width="1600" height="893" loading="lazy"></div>
+          <div class="info"><h3>Teleskoptruck</h3><p class="meta"><b>Kontrollert</b><span>2017</span><span>4 400 t</span></p><span class="ask">Spør om maskinen</span></div>
+        </a></li>
+        <li><a class="title-card title-card--more" href="#kontakt" data-tema="Kjøp av brukt maskin">
+          <h3>Ser du etter noe annet?</h3>
+          <p>Fortell oss hva du trenger, så finner vi en kontrollert maskin til deg.</p>
+          <span class="ask">Send en forespørsel</span>
+        </a></li>
+      </ul>
+      <p class="wrap note">Maskinene er eksempler på hva vi kan levere. Pris på forespørsel.</p>
+    </section>
+  </div>
+
+  <section class="wrap band" id="slik-jobber-vi" aria-labelledby="slik-h">
+    <div class="section-head">
+      <h2 id="slik-h">Kvalitet i hele salget, også etterpå.</h2>
+      <p class="lede">Du skal være fornøyd med valget lenge etter kjøpet.</p>
     </div>
+    <ol class="top3">
+      <li><div class="card"><h3>Vi kartlegger behovet</h3><p>Vi ser på jobbene, terrenget og maskinparken din før vi foreslår noe.</p></div></li>
+      <li><div class="card"><h3>Du får én samlet løsning</h3><p>Maskin, redskap, finansiering og forsikring satt sammen slik at det passer driften.</p></div></li>
+      <li><div class="card"><h3>Vi følger opp</h3><p>Vi tar kontakt etter levering og er tilgjengelige gjennom hele maskinens levetid.</p></div></li>
+    </ol>
   </section>
 
-  <section class="band band--alt" id="slik-jobber-vi" aria-labelledby="slik-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="slik-h">Kvalitet i hele salget, også etterpå.</h2>
-        <p class="lede">Du skal være fornøyd med valget lenge etter kjøpet. Derfor bruker vi tid før salget og holder kontakten etterpå.</p>
-      </div>
-      <ol class="approach">
-        <li><h3>Vi kartlegger behovet</h3><p>Vi ser på jobbene, terrenget og maskinparken din før vi foreslår noe.</p></li>
-        <li><h3>Du får én samlet løsning</h3><p>Maskin, redskap, finansiering og forsikring satt sammen slik at det passer driften.</p></li>
-        <li><h3>Vi følger opp</h3><p>Vi tar kontakt etter levering og er tilgjengelige gjennom hele maskinens levetid.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="band" id="maskiner" aria-labelledby="maskiner-h">
-    <div class="wrap">
-      <div class="machines-top">
-        <div class="section-head">
-          <h2 id="maskiner-h">Nye og brukte maskiner.</h2>
-          <p class="lede">Gravemaskiner, hjullastere, dumpere, redskap og slitedeler. Brukte maskiner selges med servicehistorikk, driftstimer og tilstandsrapport.</p>
-        </div>
-        <div class="tabs" role="tablist" aria-label="Velg nye eller brukte maskiner">
-          <button class="tab" type="button" role="tab" id="tab-nye" aria-selected="true" aria-controls="panel-nye">Nye</button>
-          <button class="tab" type="button" role="tab" id="tab-brukte" aria-selected="false" aria-controls="panel-brukte" tabindex="-1">Brukte</button>
-        </div>
-      </div>
-
-      <div class="grid-3" role="tabpanel" id="panel-nye" aria-labelledby="tab-nye">
-        <article class="machine">
-          <div class="machine-art"><span class="flag">Ny</span><img src="assets/img/gravemaskin-14t.jpg" alt="Ny beltegraver på et anlegg i fjellet" width="1600" height="900" loading="lazy"></div>
-          <div class="machine-body">
-            <h3>Beltegraver, 14-tonnsklassen</h3>
-            <dl class="spec"><div><dt>Klasse</dt><dd>14 t</dd></div><div><dt>Motor</dt><dd>Steg V</dd></div><div><dt>Garanti</dt><dd>Fabrikk</dd></div></dl>
-            <a class="btn btn--dark" href="#kontakt" data-tema="Kjøp av ny maskin">Be om tilbud</a>
-          </div>
-        </article>
-        <article class="machine">
-          <div class="machine-art"><span class="flag">Ny</span><img src="assets/img/hjullaster.jpg" alt="Ny kompakt hjullaster" width="1600" height="900" loading="lazy"></div>
-          <div class="machine-body">
-            <h3>Hjullaster, kompakt</h3>
-            <dl class="spec"><div><dt>Klasse</dt><dd>5–8 t</dd></div><div><dt>Motor</dt><dd>Steg V</dd></div><div><dt>Garanti</dt><dd>Fabrikk</dd></div></dl>
-          </div>
-        </article>
-        <article class="machine">
-          <div class="machine-art"><span class="flag">Ny</span><img src="assets/img/dumper.jpg" alt="Ny rammestyrt dumper på anleggsvei" width="1600" height="900" loading="lazy"></div>
-          <div class="machine-body">
-            <h3>Rammestyrt dumper</h3>
-            <dl class="spec"><div><dt>Nyttelast</dt><dd>6–9 t</dd></div><div><dt>Drift</dt><dd>4WD</dd></div><div><dt>Garanti</dt><dd>Fabrikk</dd></div></dl>
-          </div>
-        </article>
-      </div>
-
-      <div class="grid-3 grid-3--pair" role="tabpanel" id="panel-brukte" aria-labelledby="tab-brukte" hidden>
-        <article class="machine">
-          <div class="machine-art"><span class="flag">Brukt</span><img src="assets/img/gravemaskin-21t-brukt.jpg" alt="Brukt beltegraver i 21-tonnsklassen" width="1600" height="900" loading="lazy"></div>
-          <div class="machine-body">
-            <h3>Beltegraver, 21-tonnsklassen</h3>
-            <dl class="spec"><div><dt>Årsmodell</dt><dd>2018</dd></div><div><dt>Timer</dt><dd>6 850 t</dd></div><div><dt>Kontroll</dt><dd>Utført</dd></div></dl>
-            <a class="btn btn--dark" href="#kontakt" data-tema="Kjøp av brukt maskin">Spør om maskinen</a>
-          </div>
-        </article>
-        <article class="machine">
-          <div class="machine-art"><span class="flag">Brukt</span><img src="assets/img/teleskoptruck-brukt.jpg" alt="Brukt teleskoptruck" width="1600" height="900" loading="lazy"></div>
-          <div class="machine-body">
-            <h3>Teleskoptruck</h3>
-            <dl class="spec"><div><dt>Årsmodell</dt><dd>2017</dd></div><div><dt>Timer</dt><dd>4 400 t</dd></div><div><dt>Kontroll</dt><dd>Utført</dd></div></dl>
-          </div>
-        </article>
-      </div>
-      <p class="note">Maskinene er eksempler på hva vi kan levere. Pris på forespørsel.</p>
-    </div>
-  </section>
-
-  <section class="band band--ink" id="utleie" aria-labelledby="utleie-h">
+  <section class="band feature" id="utleie" aria-labelledby="utleie-h">
     <div class="wrap rental">
       <div class="section-head" style="margin-bottom:0">
-        <span class="partner-badge"><b>Workinn Rental</b>Utleiepartner</span>
+        <span class="partner-badge"><b>WORKINN RENTAL</b>Utleiepartner</span>
         <h2 id="utleie-h">Lei maskinen når du trenger den.</h2>
         <p class="lede">PROSALE drifter maskinutleie for Workinn Rental. Du leier de samme kontrollerte maskinene som vi selger, kort eller lenge, med eller uten redskap.</p>
       </div>
@@ -415,79 +373,75 @@ footer { background: var(--alt); color: var(--muted); padding-block: 40px 28px; 
     </div>
   </section>
 
-  <section class="band band--alt" id="radgivning" aria-labelledby="radgivning-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="radgivning-h">Erfaring du kan leie inn.</h2>
-        <p class="lede">Konsulentoppdrag for entreprenører, kommuner og maskineiere som vil ha et faglig blikk på maskinparken før de investerer.</p>
-      </div>
-      <ul class="consult">
-        <li><h3>Maskinvalg og innkjøp</h3><p>Behovsanalyse, kravspesifikasjon og vurdering av tilbud før du kjøper.</p></li>
-        <li><h3>Flåteanalyse</h3><p>Utnyttelse, alder og kostnader, med råd om hva som bør selges, leies eller fornyes.</p></li>
-        <li><h3>Verdivurdering</h3><p>Tilstandsvurdering av brukte maskiner ved kjøp, salg eller innbytte.</p></li>
-        <li><h3>HMS og vedlikehold</h3><p>Rutiner for daglig ettersyn, sakkyndig kontroll og vedlikeholdsplaner.</p></li>
-        <li><h3>Prosjektstøtte</h3><p>Maskinbehov og logistikk planlagt for enkeltprosjekter.</p></li>
-      </ul>
-      <div class="consult-cta"><a class="btn btn--dark" href="#kontakt" data-tema="Konsulentoppdrag">Avtal et møte</a></div>
+  <section class="wrap band" id="radgivning" aria-labelledby="radgivning-h">
+    <div class="section-head">
+      <h2 id="radgivning-h">Erfaring du kan leie inn.</h2>
+      <p class="lede">Konsulentoppdrag for entreprenører, kommuner og maskineiere som vil ha et faglig blikk på maskinparken før de investerer.</p>
+    </div>
+    <ul class="episodes">
+      <li><h3>Maskinvalg og innkjøp</h3><p>Behovsanalyse, kravspesifikasjon og vurdering av tilbud før du kjøper.</p></li>
+      <li><h3>Flåteanalyse</h3><p>Utnyttelse, alder og kostnader, med råd om hva som bør selges, leies eller fornyes.</p></li>
+      <li><h3>Verdivurdering</h3><p>Tilstandsvurdering av brukte maskiner ved kjøp, salg eller innbytte.</p></li>
+      <li><h3>HMS og vedlikehold</h3><p>Rutiner for daglig ettersyn, sakkyndig kontroll og vedlikeholdsplaner.</p></li>
+      <li><h3>Prosjektstøtte</h3><p>Maskinbehov og logistikk planlagt for enkeltprosjekter.</p></li>
+    </ul>
+    <div class="after-list"><a class="btn btn--light" href="#kontakt" data-tema="Konsulentoppdrag">Avtal et møte</a></div>
+  </section>
+
+  <section class="wrap band" id="kjemi" aria-labelledby="kjemi-h" style="padding-top:0">
+    <div class="section-head">
+      <h2 id="kjemi-h">Rene maskiner varer lenger.</h2>
+      <p class="lede">Kjemi laget for anleggsmaskiner. Den løser opp olje, veisalt og leire uten å skade lakk, gummi og pakninger.</p>
+    </div>
+    <div class="chem">
+      <article class="chem-card"><span class="use">Forvask</span><h3>Alkalisk forvask</h3><p>Løser opp veifilm, jord og veisalt før høytrykksvask, så resten av vasken går raskere.</p></article>
+      <article class="chem-card"><span class="use">Motorrom og hydraulikk</span><h3>Avfettingsmiddel</h3><p>Fjerner olje, fett og hydraulikksøl fra motorrom og understell.</p></article>
+      <article class="chem-card"><span class="use">Belter og skuffer</span><h3>Kraftvask for leire</h3><p>For tung, inntørket leire og asfaltrester.</p></article>
+      <article class="chem-card"><span class="use">Etterbehandling</span><h3>Beskyttelse og voks</h3><p>Gir et beskyttende lag som gjør neste vask enklere.</p></article>
+    </div>
+    <p class="chem-meta">Alle produkter leveres med sikkerhetsdatablad, i kanner og fat for verksted og vaskehall.</p>
+  </section>
+
+  <section class="wrap band" id="finansiering" aria-labelledby="finansiering-h" style="padding-top:0">
+    <div class="section-head">
+      <h2 id="finansiering-h">Finansiering og forsikring i samme avtale.</h2>
+      <p class="lede">PROSALE har samarbeidsavtaler med en bank og et forsikringsselskap, så kjøp, finansiering og forsikring ordnes på ett sted.</p>
+    </div>
+    <div class="finance">
+      <article class="fin-card">
+        <h3>Finansiering</h3>
+        <span class="placeholder">[Navn på bankpartner]</span>
+        <ul>
+          <li>Leasing og maskinlån for nye og brukte maskiner</li>
+          <li>Søknaden behandles sammen med tilbudet</li>
+          <li>Løsninger for både små og store maskinparker</li>
+        </ul>
+      </article>
+      <article class="fin-card">
+        <h3>Forsikring</h3>
+        <span class="placeholder">[Navn på forsikringspartner]</span>
+        <ul>
+          <li>Maskinforsikring fra første driftstime</li>
+          <li>Dekning for kjøpte og leide maskiner</li>
+          <li>Én kontakt ved skade, via PROSALE</li>
+        </ul>
+      </article>
     </div>
   </section>
 
-  <section class="band" id="kjemi" aria-labelledby="kjemi-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="kjemi-h">Rene maskiner varer lenger.</h2>
-        <p class="lede">Kjemi laget for anleggsmaskiner. Den løser opp olje, veisalt og leire uten å skade lakk, gummi og pakninger.</p>
+  <section class="wrap band" id="kontakt" aria-labelledby="kontakt-h" style="padding-top:0">
+    <div class="contact">
+      <div>
+        <div class="section-head" style="margin-bottom:0">
+          <h2 id="kontakt-h">Fortell oss hva du trenger.</h2>
+          <p class="lede">Send en forespørsel om kjøp, leie, rådgivning eller kjemi, så tar vi kontakt.</p>
+        </div>
+        <dl class="contact-facts">
+          <div><dt>Telefon</dt><dd>[kommer]</dd></div>
+          <div><dt>E-post</dt><dd>[kommer]</dd></div>
+          <div><dt>Adresse</dt><dd>[kommer]</dd></div>
+        </dl>
       </div>
-      <div class="chem">
-        <article class="chem-card"><span class="use">Forvask</span><h3>Alkalisk forvask</h3><p>Løser opp veifilm, jord og veisalt før høytrykksvask, så resten av vasken går raskere.</p></article>
-        <article class="chem-card"><span class="use">Motorrom og hydraulikk</span><h3>Avfettingsmiddel</h3><p>Fjerner olje, fett og hydraulikksøl fra motorrom og understell.</p></article>
-        <article class="chem-card"><span class="use">Belter og skuffer</span><h3>Kraftvask for leire</h3><p>For tung, inntørket leire og asfaltrester.</p></article>
-        <article class="chem-card"><span class="use">Etterbehandling</span><h3>Beskyttelse og voks</h3><p>Gir et beskyttende lag som gjør neste vask enklere.</p></article>
-      </div>
-      <p class="chem-meta">Alle produkter leveres med sikkerhetsdatablad, i kanner og fat for verksted og vaskehall.</p>
-    </div>
-  </section>
-
-  <section class="band band--ink" id="finansiering" aria-labelledby="finansiering-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="finansiering-h">Finansiering og forsikring i samme avtale.</h2>
-        <p class="lede">PROSALE har samarbeidsavtaler med en bank og et forsikringsselskap, så kjøp, finansiering og forsikring ordnes på ett sted.</p>
-      </div>
-      <div class="finance">
-        <article class="fin-card">
-          <h3>Finansiering</h3>
-          <span class="placeholder">[Navn på bankpartner]</span>
-          <ul>
-            <li>Leasing og maskinlån for nye og brukte maskiner</li>
-            <li>Søknaden behandles sammen med tilbudet</li>
-            <li>Løsninger for både små og store maskinparker</li>
-          </ul>
-        </article>
-        <article class="fin-card">
-          <h3>Forsikring</h3>
-          <span class="placeholder">[Navn på forsikringspartner]</span>
-          <ul>
-            <li>Maskinforsikring fra første driftstime</li>
-            <li>Dekning for kjøpte og leide maskiner</li>
-            <li>Én kontakt ved skade, via PROSALE</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band--alt" id="kontakt" aria-labelledby="kontakt-h">
-    <div class="wrap">
-      <div class="section-head" style="margin-bottom:24px">
-        <h2 id="kontakt-h">Fortell oss hva du trenger.</h2>
-        <p class="lede">Send en forespørsel om kjøp, leie, rådgivning eller kjemi, så tar vi kontakt.</p>
-      </div>
-      <dl class="contact-facts">
-        <div><dt>Telefon</dt><dd>[kommer]</dd></div>
-        <div><dt>E-post</dt><dd>[kommer]</dd></div>
-        <div><dt>Adresse</dt><dd>[kommer]</dd></div>
-      </dl>
       <form id="contact-form" novalidate>
         <div class="field"><label for="f-navn">Navn</label><input id="f-navn" name="navn" autocomplete="name" required></div>
         <div class="field"><label for="f-firma">Firma</label><input id="f-firma" name="firma" autocomplete="organization"></div>
@@ -498,7 +452,7 @@ footer { background: var(--alt); color: var(--muted); padding-block: 40px 28px; 
           </select>
         </div>
         <div class="field field--full"><label for="f-melding">Melding</label><textarea id="f-melding" name="melding" placeholder="For eksempel maskintype, størrelse og når du trenger den."></textarea></div>
-        <div class="form-foot"><small>Skjemaet er en forhåndsvisning og sender ikke ennå.</small><button class="btn btn--dark" type="submit">Send forespørsel</button></div>
+        <div class="form-foot"><small>Skjemaet er en forhåndsvisning og sender ikke ennå.</small><button class="btn btn--accent" type="submit">Send forespørsel</button></div>
         <p class="form-msg" id="form-msg" role="status" aria-live="polite" hidden></p>
       </form>
     </div>
@@ -510,10 +464,10 @@ footer { background: var(--alt); color: var(--muted); padding-block: 40px 28px; 
     <div class="foot">
       <div>
         <a class="brand" href="#top" aria-label="PROSALE, til toppen">
-          <svg class="brand-peak" viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#peak"/></svg>
-      <span class="wordmark" aria-hidden="true">PROS<span class="lam">V</span>LE</span>
+          <span class="wordmark" aria-hidden="true">PROS<span class="lam">V</span>LE</span>
+          <svg class="brand-peak" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#peak"/></svg>
         </a>
-        <p style="margin-top:16px;max-width:36ch">Kvalitetssalg av anleggsutstyr, maskinutleie og rådgivning, med oppfølging etter kjøpet.</p>
+        <p style="margin-top:14px;max-width:36ch">Kvalitetssalg av anleggsutstyr, maskinutleie og rådgivning, med oppfølging etter kjøpet.</p>
       </div>
       <div><h2>Tilbud</h2><ul><li><a href="#maskiner">Nye og brukte maskiner</a></li><li><a href="#utleie">Utleie</a></li><li><a href="#kjemi">Kjemi</a></li></ul></div>
       <div><h2>Selskapet</h2><ul><li><a href="#radgivning">Rådgivning</a></li><li><a href="#finansiering">Finansiering</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
@@ -525,14 +479,18 @@ footer { background: var(--alt); color: var(--muted); padding-block: 40px 28px; 
 <script>
 (function () {
   /* Meny på mobil: lukkes ved lenkeklikk, Escape, klikk utenfor og når skjermen blir bred */
-  var btn = document.getElementById('menu-btn'), links = document.getElementById('nav-links');
-  function setMenu(open) { links.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); }
+  var btn = document.getElementById('menu-btn'), links = document.getElementById('nav-links'), header = document.getElementById('site-header');
+  function setMenu(open) { links.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); onScroll(); }
   btn.addEventListener('click', function (e) { e.stopPropagation(); setMenu(!links.classList.contains('open')); });
   links.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('click', function (e) { if (links.classList.contains('open') && !e.target.closest('.nav')) setMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); btn.focus(); } });
   var wide = window.matchMedia('(min-width: 961px)');
   (wide.addEventListener ? wide.addEventListener.bind(wide, 'change') : wide.addListener.bind(wide))(function () { if (wide.matches) setMenu(false); });
+
+  /* Headeren blir mørk når du har rullet forbi toppen, eller når menyen er åpen */
+  function onScroll() { header.classList.toggle('is-scrolled', window.pageYOffset > 24 || links.classList.contains('open')); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* Ankerlenker: scroll med plass til headeren, også der smooth-scroll mangler */
   document.addEventListener('click', function (e) {
@@ -541,29 +499,11 @@ footer { background: var(--alt); color: var(--muted); padding-block: 40px 28px; 
     var id = a.getAttribute('href').slice(1), target = id ? document.getElementById(id) : null;
     if (!target) return;
     e.preventDefault();
-    if (a.dataset.tema) { var sel = document.getElementById('f-tema'); sel.value = a.dataset.tema; }
+    if (a.dataset.tema) { document.getElementById('f-tema').value = a.dataset.tema; }
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var head = document.querySelector('.site-header').getBoundingClientRect().bottom;
-    var y = id === 'top' ? 0 : target.getBoundingClientRect().top + window.pageYOffset - head - 12;
+    var y = id === 'top' ? 0 : target.getBoundingClientRect().top + window.pageYOffset - header.offsetHeight - 12;
     window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
     if (history.replaceState) history.replaceState(null, '', '#' + id);
-  });
-
-  /* Faner med mus, berøring og piltaster */
-  var tabs = [document.getElementById('tab-nye'), document.getElementById('tab-brukte')];
-  function select(t, focus) {
-    tabs.forEach(function (o) {
-      var on = o === t;
-      o.setAttribute('aria-selected', String(on)); o.tabIndex = on ? 0 : -1;
-      document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
-    });
-    if (focus) t.focus();
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { select(t); });
-    t.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); select(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true); }
-    });
   });
 
   /* Skjema */
