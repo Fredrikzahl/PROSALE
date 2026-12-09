@@ -7,19 +7,19 @@ description: >
   som aksent, i et Apple-inspirert oppsett med store sentrerte overskrifter og
   myke fliser. Ordmerket i Cinzel er inspirert av Zahlove-profilen.
 colors:
-  primary: "#0E0E10"
-  ink: "#0E0E10"
-  ink-raised: "#18181B"
+  primary: "#040616"
+  ink: "#040616"
+  ink-raised: "#0E1230"
   paper: "#F8F6FE"
   paper-raised: "#FFFFFF"
-  gold: "#FF6A1A"
-  gold-deep: "#FF8A4C"
+  gold: "#D6BD85"
+  gold-deep: "#E2CC96"
   deep-sea: "#0F304A"
   steel: "#5A6278"
   line: "#E3E0EE"
   on-ink: "#FFFFFF"
   on-ink-muted: "#A6A6AD"
-  on-gold: "#0E0E10"
+  on-gold: "#040616"
 typography:
   display:
     fontFamily: Geist
@@ -131,29 +131,27 @@ PROSALE er en leverandør av anleggsutstyr: salg av nye og brukte maskiner,
 utleie gjennom Workinn Rental, konsulentoppdrag, rengjøringskjemi for maskiner
 og finansiering og forsikring gjennom samarbeidspartnere.
 
-Uttrykket er inspirert av strømmetjenester: alltid mørk flate (#0E0E10), et
-bilde i full bredde øverst med budskapet nede til venstre, og maskiner vist i
-rader med kort som rulles sidelengs. Aksenten er signaloransje (#FF6A1A), som
-på anleggsmaskiner. Fargenøklene heter fortsatt gold og gold-deep i tokenlisten,
-men verdiene er oransje.
+Uttrykket er inspirert av strømmetjenester: alltid mørk flate, et bilde i full
+bredde øverst med budskapet nede til venstre, og maskiner i rader med kort som
+rulles sidelengs. Fargene kommer fra logopakken: mørkeblå #040616 som flate,
+navy #040540 og gull med gradient fra #ECDCB2 til #C4A468.
 
-Logoen er ordmerket PROSΛLE i Cinzel med vid sperring. Under navnet går
-topplinjen av en tagget, symmetrisk fjellvegg i Lofotveggen-stil, i oransje.
-Linjen er flat ut mot sidene og har bratte tinder samlet i midten. Under den
-står slagordet «A HIGHER STANDARD» i hvitt.
+Logoen er filene fra PROSALE-logopakken (forslag 95/96): PROSALE med A-en som
+fjelltopp, en fjellkjede under og «A HIGHER STANDARD». Nettsiden bruker
+assets/logo/: gull i toppbildet, hvit i menyen og bunnen, og A-ikonet som favicon.
+Logoen tegnes aldri om i kode.
 
 ## Colors
 
-- **Ink (#0E0E10):** Grunnflaten på hele siden.
-- **Ink raised (#18181B):** Kort og fliser.
-- **Accent (#FF6A1A):** Fjellinjen, «Be om tilbud», merker på kort og nummer i trinn.
-- **Accent text (#FF8A4C):** Oransje tekst på mørk flate.
+- **Mørkeblå (#040616):** Grunnflaten på hele siden.
+- **Hevet flate (#0E1230):** Kort og fliser.
+- **Gull (#D6BD85):** «Be om tilbud», merker på kort og nummer i trinn.
+- **Gulltekst (#E2CC96):** Gull tekst på mørk flate.
 - **Hvit knapp:** Hovedhandlingen i toppbildet, som i strømmetjenester.
 
 ## Typography
 
 - **Geist** 800 med tett sperring for overskrifter, og 400 for brødtekst.
-- **Cinzel** bare i ordmerket, 500, 0.36em sperring og Λ i stedet for A.
 
 ## Layout
 
@@ -171,7 +169,7 @@ Små radier (6 til 10px) på knapper og kort.
 
 ## Components
 
-- **Logo:** ordmerke med oransje fjellinje under og hvitt slagord.
+- **Logo:** SVG-filene fra logopakken, aldri tegnet om.
 - **Knapper:** minst 48px høye (44px i menyen), hover bare på enheter med mus.
 - **Maskinkort:** bilde, modellnavn, nøkkeltall og en handling. Pris vises som «Pris på forespørsel».
 - **Partnerrad:** partnernavn som brikker til logofilene finnes.
@@ -179,6 +177,5 @@ Små radier (6 til 10px) på knapper og kort.
 ## Do's and Don'ts
 
 - Gjør: skriv på norsk bokmål. Slagordet «A HIGHER STANDARD» står på engelsk.
-- Ikke: sett en A med tverrstrek i ordmerket.
 - Ikke: kopier logoer, navn eller bilder fra Netflix, Bolt, Zahlove eller partnerne.
 - Ikke: finn på priser, telefonnumre eller adresser.

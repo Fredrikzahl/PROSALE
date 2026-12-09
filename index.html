@@ -7,28 +7,28 @@
 <title>PROSALE</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="PROSALE: salg av anleggsutstyr, nye og brukte maskiner, utleie via Workinn Rental, rådgivning, rengjøringskjemi, finansiering og forsikring.">
+<link rel="icon" type="image/svg+xml" href="assets/logo/PROSALE-A-ikon-gull-transparent.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Geist:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&display=swap">
 <style>
 /* Strømmetjeneste-inspirert: mørk flate, bilde i full bredde med budskapet over,
-   rader med maskinkort som rulles sidelengs. Aksenten er signaloransje fra anleggsmaskiner.
-   Cinzel brukes bare i ordmerket. Siden er alltid mørk. */
+   rader med maskinkort som rulles sidelengs. Farger fra logopakken: mørkeblå og gull.
+   Logoen er filene fra logopakken. Siden er alltid mørk. */
 :root {
-  --bg: #0e0e10;
-  --raised: #18181b;
-  --raised-2: #232327;
-  --line: #2e2e33;
+  --bg: #040616;           /* mørkeblå fra logopakken */
+  --raised: #0e1230;
+  --raised-2: #161b40;
+  --line: #232849;
   --text: #ffffff;
   --muted: #a6a6ad;
   --dim: #75757d;
-  --accent: #ff6a1a;
-  --accent-hover: #ff8540;
-  --on-accent: #0e0e10;
-  --accent-text: #ff8a4c;
-  --scrim: 14, 14, 16;
+  --accent: #d6bd85;       /* logogull, midt i gradienten #ECDCB2 til #C4A468 */
+  --accent-hover: #ecdcb2;
+  --on-accent: #040616;
+  --accent-text: #e2cc96;
+  --scrim: 4, 6, 22;
 
-  --f-logo: "Cinzel", "Trajan Pro", "Optima", "Candara", "Palatino Linotype", serif;
   --f-sans: "Geist", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
   --r-sm: 6px; --r-md: 10px;
   --head-h: 64px;
@@ -72,17 +72,13 @@ p { margin: 0; }
 }
 button { font: inherit; color: inherit; }
 
-/* Ordmerket PROSΛLE */
-.wordmark { font: 500 1.1875rem/1 var(--f-logo); letter-spacing: 0.36em; margin-right: -0.36em; color: currentColor; white-space: nowrap; }
-.wordmark .lam { display: inline-block; line-height: normal; }
 
 /* Header: gjennomsiktig over bildet, mørk når du har rullet */
 .site-header { position: sticky; top: 0; z-index: 50; color: var(--text); padding-top: env(safe-area-inset-top, 0px); background: linear-gradient(180deg, rgba(var(--scrim), .85) 0%, rgba(var(--scrim), 0) 100%); transition: background-color .3s; }
 .site-header.is-scrolled { background-color: var(--bg); }
 .nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); height: var(--head-h); }
 .brand { display: inline-grid; justify-items: center; gap: 3px; text-decoration: none; min-height: 44px; align-content: center; color: var(--text); flex: none; }
-.brand-peak { width: 100%; height: 8px; overflow: visible; color: var(--accent); }
-.brand .wordmark { font-size: 1rem; }
+.brand-logo { height: 44px; width: auto; margin-block: -4px; }
 .nav-links { display: flex; gap: 0; list-style: none; margin: 0; padding: 0; }
 .nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; font-size: 0.875rem; font-weight: 500; color: #e5e5e5; transition: color .2s; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 @media (hover: hover) { .nav-links a:hover { color: var(--muted); } }
@@ -112,11 +108,8 @@ button { font: inherit; color: inherit; }
   linear-gradient(77deg, rgba(var(--scrim), .92) 0%, rgba(var(--scrim), .6) 38%, rgba(var(--scrim), 0) 72%),
   linear-gradient(0deg, rgba(var(--scrim), 1) 0%, rgba(var(--scrim), .55) 22%, rgba(var(--scrim), 0) 48%); }
 .hero-inner { padding-top: calc(var(--head-h) + 96px); padding-bottom: clamp(48px, 8vw, 104px); max-width: 760px; box-sizing: content-box; }
-.lockup { display: inline-grid; justify-items: center; width: fit-content; max-width: 100%; }
-.wordmark--xl { font-size: clamp(2.2rem, 7.4vw, 5.25rem); letter-spacing: 0.3em; margin-right: -0.3em; }
-.lockup-peak { width: 100%; height: auto; overflow: visible; color: var(--accent); margin-top: clamp(6px, 1vw, 12px); }
-.lockup-tag { margin-top: clamp(10px, 1.4vw, 16px); font: 600 clamp(0.6875rem, 1.1vw, 0.875rem)/1 var(--f-sans); letter-spacing: 0.32em; margin-right: -0.32em; text-transform: uppercase; white-space: nowrap; }
-.hero h1 { margin-top: clamp(28px, 4vw, 44px); font-size: clamp(2rem, 4.6vw, 3.5rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; max-width: 14em; }
+.lockup-logo { width: clamp(280px, 46vw, 640px); height: auto; margin-left: -3.5%; }
+.hero h1 { margin-top: clamp(8px, 1.5vw, 20px); font-size: clamp(2rem, 4.6vw, 3.5rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.035em; max-width: 14em; }
 .hero .lede { margin-top: 16px; color: #d4d4d8; max-width: 32em; text-shadow: 0 1px 12px rgba(0,0,0,.4); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 @media (max-width: 480px) { .hero-actions .btn { flex: 1 1 100%; } }
@@ -159,7 +152,7 @@ button { font: inherit; color: inherit; }
 .top3 p { color: var(--muted); font-size: 0.9375rem; }
 
 /* Utleie: eget bånd med partnermerke */
-.feature { background: linear-gradient(90deg, #1c130e 0%, var(--bg) 70%); border-block: 1px solid var(--line); }
+.feature { background: linear-gradient(90deg, #141633 0%, var(--bg) 70%); border-block: 1px solid var(--line); }
 .rental { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
 @media (max-width: 900px) { .rental { grid-template-columns: minmax(0, 1fr); } }
 .partner-badge { display: inline-flex; align-items: center; gap: 10px; font-size: 0.9375rem; color: var(--muted); }
@@ -180,7 +173,7 @@ button { font: inherit; color: inherit; }
 
 /* Kjemi */
 .chem { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); gap: 10px; }
-.chem > :first-child { grid-row: span 2; align-content: end; min-height: 300px; background: radial-gradient(120% 90% at 0% 100%, rgba(255,106,26,.28), transparent 60%), var(--raised); }
+.chem > :first-child { grid-row: span 2; align-content: end; min-height: 300px; background: radial-gradient(120% 90% at 0% 100%, rgba(214,189,133,.22), transparent 60%), var(--raised); }
 .chem > :first-child h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 800; letter-spacing: -0.03em; }
 .chem > :last-child { grid-column: span 2; }
 @media (max-width: 860px) { .chem { grid-template-columns: minmax(0, 1fr); } .chem > :first-child { grid-row: auto; min-height: 220px; } .chem > :last-child { grid-column: auto; } }
@@ -194,7 +187,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 820px) { .finance { grid-template-columns: minmax(0, 1fr); } }
 .fin-card { background: var(--raised); border-radius: var(--r-md); padding: clamp(24px, 3.4vw, 40px); display: grid; gap: 16px; align-content: start; border-top: 3px solid var(--accent); }
 .fin-card h3 { font-size: clamp(1.375rem, 2.4vw, 1.75rem); font-weight: 800; letter-spacing: -0.02em; }
-.fin-card .placeholder { font-size: 0.875rem; color: var(--accent-text); border: 1px dashed #5a3a28; padding: 6px 10px; border-radius: 6px; width: fit-content; }
+.fin-card .placeholder { font-size: 0.875rem; color: var(--accent-text); border: 1px dashed #5a4c30; padding: 6px 10px; border-radius: 6px; width: fit-content; }
 .fin-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .fin-card li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; color: var(--muted); }
 .fin-card li::before { content: "✓"; color: var(--accent); font-weight: 700; }
@@ -212,7 +205,7 @@ form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14p
 @media (max-width: 560px) { form { grid-template-columns: minmax(0, 1fr); } }
 label { font-size: 0.875rem; font-weight: 600; color: var(--muted); }
 /* 16px i felt hindrer at iOS zoomer inn ved fokus */
-input, select, textarea { font: inherit; font-size: 16px; color: var(--text); background: #333338; border: 1px solid transparent; border-radius: 6px; padding: 12px 14px; min-height: 50px; width: 100%; -webkit-appearance: none; appearance: none; }
+input, select, textarea { font: inherit; font-size: 16px; color: var(--text); background: #1a1f47; border: 1px solid transparent; border-radius: 6px; padding: 12px 14px; min-height: 50px; width: 100%; -webkit-appearance: none; appearance: none; }
 select { background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 20px) 22px, calc(100% - 15px) 22px; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 40px; }
 input:focus, select:focus, textarea:focus { outline: 2px solid var(--text); outline-offset: 0; }
 input[aria-invalid="true"] { border-color: var(--accent); }
@@ -221,13 +214,14 @@ textarea { min-height: 130px; resize: vertical; }
 .form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between; }
 .form-foot small { color: var(--dim); font-size: 0.875rem; }
 @media (max-width: 480px) { .form-foot .btn { flex: 1 1 100%; } }
-.form-msg { grid-column: 1 / -1; background: #2a1a12; color: var(--accent-text); border-radius: 6px; padding: 12px 14px; font-size: 0.9375rem; font-weight: 600; }
+.form-msg { grid-column: 1 / -1; background: #2a2416; color: var(--accent-text); border-radius: 6px; padding: 12px 14px; font-size: 0.9375rem; font-weight: 600; }
 
 /* Footer */
 footer { color: var(--dim); padding-block: 48px 32px; font-size: 0.8125rem; border-top: 1px solid var(--line); }
 .foot { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 32px; max-width: 1100px; }
 @media (max-width: 760px) { .foot { grid-template-columns: minmax(0, 1fr); } }
 .foot .brand { justify-self: start; }
+.foot .brand-logo { height: 56px; margin-left: -10px; }
 .foot h2 { font-size: 0.875rem; font-weight: 600; letter-spacing: 0; color: var(--muted); }
 .foot ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; }
 .foot ul a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; }
@@ -239,10 +233,6 @@ footer { color: var(--dim); padding-block: 48px 32px; font-size: 0.8125rem; bord
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <!-- Fjellmerket: topplinjen av en tagget fjellvegg i Lofotveggen-stil. Symmetrisk, flat ut mot sidene, bratte tinder samlet i midten. -->
-    <symbol id="peak" viewBox="0 0 400 48">
-      <path d="M0 47 L64 47 L80 43 L88 45.5 L100 36 L108 41 L120 27 L127 34 L138 16 L145 29 L156 10 L162 24 L174 5 L181 19 L190 11 L200 0 L210 11 L219 19 L226 5 L238 24 L244 10 L255 29 L262 16 L273 34 L280 27 L292 41 L300 36 L312 45.5 L320 43 L336 47 L400 47" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="12" vector-effect="non-scaling-stroke"/>
-    </symbol>
     <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-info" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v5M10 6.2v.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   </defs>
@@ -251,8 +241,7 @@ footer { color: var(--dim); padding-block: 48px 32px; font-size: 0.8125rem; bord
 <header class="site-header" id="site-header">
   <nav class="wrap nav" aria-label="Hovedmeny">
     <a class="brand" href="#top" aria-label="PROSALE, til toppen">
-      <span class="wordmark" aria-hidden="true">PROS<span class="lam">V</span>LE</span>
-      <svg class="brand-peak" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#peak"/></svg>
+      <img class="brand-logo" src="assets/logo/PROSALE-logo-hvit-transparent.svg" alt="" width="1426" height="503">
     </a>
     <ul class="nav-links" id="nav-links">
       <li><a href="#maskiner">Maskiner</a></li>
@@ -273,9 +262,7 @@ footer { color: var(--dim); padding-block: 48px 32px; font-size: 0.8125rem; bord
     <div class="hero-photo" aria-hidden="true"><img src="assets/img/hero.jpg" alt="" width="1600" height="893" fetchpriority="high"></div>
     <div class="wrap hero-inner">
       <div class="lockup">
-        <p class="wordmark wordmark--xl"><span aria-hidden="true">PROS<span class="lam">V</span>LE</span><span class="sr-only">PROSALE</span></p>
-        <svg class="lockup-peak" viewBox="0 0 400 48" aria-hidden="true" focusable="false"><use href="#peak"/></svg>
-        <p class="lockup-tag">A higher standard</p>
+        <img class="lockup-logo" src="assets/logo/PROSALE-logo-gull-transparent.svg" alt="PROSALE, A higher standard" width="1426" height="503" fetchpriority="high">
       </div>
       <h1 id="hero-h">Salg av anleggsutstyr i en klasse for seg selv.</h1>
       <p class="lede">Nye og brukte anleggsmaskiner, utleie for Workinn Rental og rådgivning fra planlegging til drift. Du får en gjennomtenkt løsning, og vi følger deg opp etter kjøpet.</p>
@@ -464,8 +451,7 @@ footer { color: var(--dim); padding-block: 48px 32px; font-size: 0.8125rem; bord
     <div class="foot">
       <div>
         <a class="brand" href="#top" aria-label="PROSALE, til toppen">
-          <span class="wordmark" aria-hidden="true">PROS<span class="lam">V</span>LE</span>
-          <svg class="brand-peak" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#peak"/></svg>
+          <img class="brand-logo" src="assets/logo/PROSALE-logo-hvit-transparent.svg" alt="" width="1426" height="503">
         </a>
         <p style="margin-top:14px;max-width:36ch">Kvalitetssalg av anleggsutstyr, maskinutleie og rådgivning, med oppfølging etter kjøpet.</p>
       </div>
@@ -524,18 +510,6 @@ footer { color: var(--dim); padding-block: 48px 32px; font-size: 0.8125rem; bord
     if (img.complete && !img.naturalWidth) hide(); else img.addEventListener('error', hide);
   });
 
-  /* Snur V til Λ i ordmerket og retter den inn på grunnlinjen */
-  function flipLam() {
-    var c = document.createElement('canvas').getContext('2d');
-    document.querySelectorAll('.wordmark .lam').forEach(function (el) {
-      var cs = getComputedStyle(el); c.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-      var m = c.measureText('V');
-      if (m.fontBoundingBoxAscent === undefined) { el.style.transform = 'rotate(180deg)'; return; }
-      el.style.transform = 'translateY(' + (-(m.fontBoundingBoxDescent - m.fontBoundingBoxAscent + m.actualBoundingBoxAscent)).toFixed(2) + 'px) scaleY(-1)';
-    });
-  }
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(flipLam);
-  window.addEventListener('resize', flipLam);
 })();
 </script>
 <!--ARTIFACT-END-->
